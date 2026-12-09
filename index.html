@@ -554,12 +554,12 @@ body.editing [data-edited]{box-shadow:inset 0 -3px 0 var(--marker)}
   <div class="wrap">
     <span class="brand"><span class="dot"><svg class="ic" aria-hidden="true"><use href="#i-path"/></svg></span>아이모두 길잡이</span>
     <div class="maintabs" role="tablist">
-      <button type="button" role="tab" data-tab="overview" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg>오늘 할 일</button>
-      <button type="button" role="tab" data-tab="act" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>활동</button>
-      <button type="button" role="tab" data-tab="guide" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-path"/></svg>따라 하기</button>
-      <button type="button" role="tab" data-tab="tools" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg>도구 모음</button>
-      <button type="button" role="tab" data-tab="think" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-cards"/></svg>생각거리</button>
-      <button type="button" role="tab" data-tab="help" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg>도움말</button>
+      <button type="button" role="tab" data-tab="overview" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg><span class="tlab">오늘 할 일</span></button>
+      <button type="button" role="tab" data-tab="act" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><span class="tlab">활동</span></button>
+      <button type="button" role="tab" data-tab="guide" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-path"/></svg><span class="tlab">따라 하기</span></button>
+      <button type="button" role="tab" data-tab="tools" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><span class="tlab">도구 모음</span></button>
+      <button type="button" role="tab" data-tab="think" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-cards"/></svg><span class="tlab">생각거리</span></button>
+      <button type="button" role="tab" data-tab="help" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span class="tlab">도움말</span></button>
     </div>
     <button class="burger" id="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
     <div class="viewsw"><span>보기</span><nav class="tabs" id="tabs" aria-label="컨설팅 보기"></nav></div>
@@ -825,19 +825,19 @@ body.editing [data-edited]{box-shadow:inset 0 -3px 0 var(--marker)}
   <button type="button" id="ad-import">학교 자료 불러오기</button>
   <button type="button" id="ad-logout">로그아웃</button>
   <input type="file" id="ad-file" accept=".json,application/json" hidden>
-  <span class="hint">점선 테두리 글자를 눌러 고치세요. 저장하면 이 사이트를 여는 모든 사람에게 반영돼요. 학교별 탭은 관리자에게만 보여요.</span>
+  <span class="hint">점선 테두리 글자를 눌러 고치세요(탭 이름 포함). 공통 내용은 저장하면 모든 사람에게 반영되고, 학교 탭의 학교 내용은 관리자에게만 보여요.</span>
 </div>
 <div class="snack" id="snack" role="status" hidden><span id="snack-msg"></span><button type="button" id="snack-act"></button></div>
 <div class="modal" id="modal" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="m-title" id="m-sheet"></div></div>
 <div class="drawer" id="drawer" hidden><div class="panel-in" role="dialog" aria-modal="true" aria-label="메뉴">
   <div class="dh"><span class="brand" style="display:flex"><span class="dot"><svg class="ic" aria-hidden="true"><use href="#i-path"/></svg></span>아이모두 길잡이</span><button class="x burger" style="display:grid" type="button" id="drawer-x" aria-label="메뉴 닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <div><p class="dlabel">목차</p><div class="dtabs" id="dtabs">
-    <button type="button" data-tab="overview"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg>오늘 할 일</button>
-    <button type="button" data-tab="act"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>활동</button>
-    <button type="button" data-tab="guide"><svg class="ic" aria-hidden="true"><use href="#i-path"/></svg>따라 하기</button>
-    <button type="button" data-tab="tools"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg>도구 모음</button>
-    <button type="button" data-tab="think"><svg class="ic" aria-hidden="true"><use href="#i-cards"/></svg>생각거리</button>
-    <button type="button" data-tab="help"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg>도움말</button>
+    <button type="button" data-tab="overview"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg><span class="tlab">오늘 할 일</span></button>
+    <button type="button" data-tab="act"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><span class="tlab">활동</span></button>
+    <button type="button" data-tab="guide"><svg class="ic" aria-hidden="true"><use href="#i-path"/></svg><span class="tlab">따라 하기</span></button>
+    <button type="button" data-tab="tools"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><span class="tlab">도구 모음</span></button>
+    <button type="button" data-tab="think"><svg class="ic" aria-hidden="true"><use href="#i-cards"/></svg><span class="tlab">생각거리</span></button>
+    <button type="button" data-tab="help"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span class="tlab">도움말</span></button>
   </div></div>
   <div><p class="dlabel">보기</p><div class="dviews" id="dviews"></div></div>
 </div></div>
@@ -1016,7 +1016,7 @@ function pickKey(){const h=location.hash.slice(1);return SCHOOLS[h]?h:'all'}
 function renderTabs(){
   const vs=document.querySelector('.viewsw');if(vs)vs.hidden=!Object.keys(SCHOOLS).length;
   const tabs=[['all','전체 컨설팅','']].concat(Object.entries(SCHOOLS).map(([k,v])=>[k,v.short,v.when.split(' 오')[0].replace(/^2026\. /,'')]));
-  document.getElementById('tabs').innerHTML=tabs.map(([k,l,d])=>`<a href="#${k}"${k===KEY?' aria-current="page"':''}>${l}${d?`<small>${d}</small>`:''}</a>`).join('');
+  document.getElementById('tabs').innerHTML=tabs.map(([k,l,d])=>`<a href="#${k}"${k===KEY?' aria-current="page"':''}><span class="tlab">${l}</span>${d?`<small>${d}</small>`:''}</a>`).join('');
 }
 function renderSchool(){
   KEY=pickKey();const S=VIEW(KEY);
@@ -1250,14 +1250,17 @@ renderThink();
 let EDITS=[];          // 저장된 수정
 let DRAFT=[];          // 저장 전 수정(관리자 모드에서 만든 것)
 let applying=false;
-const EDIT_SEL='h1,h2,h3,p,li,td,summary,dt,dd,label>span,.fo-card b,.slot h3,.stepper b,.stepper span,.banner span,.eyebrow,.meta span,.tool .kind,.flow h3';
+const EDIT_SEL='.tlab,h1,h2,h3,p,li,td,summary,dt,dd,label>span,.fo-card b,.slot h3,.stepper b,.stepper span,.banner span,.eyebrow,.meta span,.tool .kind,.flow h3';
 const SKIP='script,style,#adminbar,#modal,.toast,.snack,svg,input,textarea,pre,#drawer';
-function allEdits(){return EDITS.concat(DRAFT)}
+let EDITS_P=[];        // 학교 탭에서 고친 글(관리자만 보고, admin/edits 에 저장)
+const PRIV_SEL='#tabs,#h-title,#h-meta,#h-focus,#h-survey,#agenda,#prep,#subjects,#pick,#pick-label,#forms,[data-school-name]';
+const SKIP_APPLY=SKIP.replace(',#drawer','');
+function allEdits(){return EDITS.concat(EDITS_P,DRAFT)}
 function applyEdits(root){
   const list=allEdits();if(!list.length)return;
   applying=true;
   const map=new Map(list.map(e=>[e.from,e.to]));
-  const w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest(SKIP)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest(SKIP_APPLY)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
   const hits=[];let n;
   while((n=w.nextNode())){const t=n.data.trim();if(t&&map.has(t))hits.push(n)}
   hits.forEach(n=>{const t=n.data.trim();const lead=n.data.match(/^\s*/)[0],tail=n.data.match(/\s*$/)[0];n.data=lead+map.get(t)+tail;
@@ -1287,6 +1290,7 @@ async function loadAdmin(){
   const f=fbReady();if(!f)return false;const u=f.auth.currentUser;if(!u||u.isAnonymous)return false;
   try{const d=await f.db.collection('admin').doc('schools').get();IS_ADMIN=true;
     if(d.exists){const j=JSON.parse(d.data().json||'{}');if(j&&typeof j==='object'&&!Array.isArray(j))SCHOOLS=j}
+    try{const pe=await f.db.collection('admin').doc('edits').get();if(pe.exists){const j=JSON.parse(pe.data().json||'[]');if(Array.isArray(j))EDITS_P=j.filter(okEdit)}}catch(e){console.error(e)}
     document.getElementById('admin-entry-t').textContent='관리자 모드';renderSchool();return true}
   catch(e){IS_ADMIN=false;ADMIN_ERR=e;console.error(e);return false}
 }
@@ -1321,27 +1325,35 @@ function unmarkEditable(){document.querySelectorAll('[data-editable]').forEach(e
 document.addEventListener('focusin',e=>{const el=e.target.closest&&e.target.closest('[data-editable]');if(!el)return;el._before=textNodesOf(el).map(n=>n.data)});
 document.addEventListener('focusout',e=>{
   const el=e.target.closest&&e.target.closest('[data-editable]');if(!el||!el._before)return;
-  const after=textNodesOf(el).map(n=>n.data),before=el._before;el._before=null;
+  const after=textNodesOf(el).map(n=>n.data.replace(/\u00a0/g,' ')),before=el._before;el._before=null;
   const pairs=[];
   if(after.length===before.length){before.forEach((b,i)=>{if(b.trim()!==after[i].trim()&&b.trim())pairs.push([b.trim(),after[i].trim()])})}
-  else{const b=before.join('').trim(),a=el.textContent.trim();if(a!==b)pairs.push([b,a])}
+  else{const b=before.join('').trim(),a=el.textContent.replace(/\u00a0/g,' ').trim();if(a!==b)pairs.push([b,a])}
+  const priv=!!el.closest('#tabs')||(KEY!=='all'&&!!el.closest(PRIV_SEL));
   pairs.forEach(([from,to])=>{
     // 이미 고친 문장을 다시 고친 경우 원래 문장 기준으로 합치기
     const prev=allEdits().find(x=>x.to===from);const orig=prev?prev.from:from;
     DRAFT=DRAFT.filter(x=>x.from!==orig);
-    if(orig!==to)DRAFT.push({from:orig,to});
+    if(orig!==to)DRAFT.push(priv?{from:orig,to,p:1}:{from:orig,to});
   });
   if(pairs.length){el.setAttribute('data-edited','');saveDraft();updateBar()}
 });
 // 편집 중에는 링크·카드·접기 동작 막기, Enter는 줄바꿈 대신 확정
-document.addEventListener('click',e=>{if(!document.body.classList.contains('editing'))return;if(e.target.closest('[data-editable]')&&!e.target.closest('#adminbar')){e.preventDefault();e.stopPropagation()}},true);
+document.addEventListener('click',e=>{if(!document.body.classList.contains('editing'))return;if(e.target.closest('[data-editable]')&&!e.target.closest('#adminbar')&&!e.target.closest('.tlab')){e.preventDefault();e.stopPropagation()}},true);
 document.addEventListener('keydown',e=>{const el=e.target.closest&&e.target.closest('[data-editable]');if(el&&e.key==='Enter'){e.preventDefault();el.blur()}});
+// 탭·버튼·접기 제목·카드 안에서 고칠 때 스페이스가 '누르기'로 먹히지 않게: 직접 띄어쓰기를 넣어요
+function edInSpace(){try{if(document.execCommand('insertText',false,' '))return}catch(e){}
+  const sel=getSelection();if(!sel||!sel.rangeCount)return;const r=sel.getRangeAt(0);r.deleteContents();const t=document.createTextNode('\u00a0');r.insertNode(t);r.setStartAfter(t);r.collapse(true);sel.removeAllRanges();sel.addRange(r)}
+const edSpaceEl=e=>e.key===' '&&document.body.classList.contains('editing')&&e.target.closest&&e.target.closest('[data-editable]');
+document.addEventListener('keydown',e=>{if(e.isComposing||e.keyCode===229||!edSpaceEl(e))return;e.preventDefault();e.stopPropagation();edInSpace()},true);
+document.addEventListener('keypress',e=>{if(e.defaultPrevented||!edSpaceEl(e))return;e.preventDefault();e.stopPropagation();edInSpace()},true);
+document.addEventListener('keyup',e=>{if(!edSpaceEl(e))return;e.preventDefault();e.stopPropagation()},true);
 document.addEventListener('paste',e=>{const el=e.target.closest&&e.target.closest('[data-editable]');if(!el)return;e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData('text/plain').replace(/\s+/g,' ');document.execCommand('insertText',false,t)});
 
 function saveDraft(){try{sessionStorage.setItem('aimodu-draft',JSON.stringify(DRAFT))}catch(e){}}
 function updateBar(){
   const pending=DRAFT.length;
-  document.getElementById('ad-cnt').textContent=`저장된 수정 ${EDITS.length}건 · 저장 전 ${pending}건`;
+  document.getElementById('ad-cnt').textContent=`저장된 수정 ${EDITS.length+EDITS_P.length}건 · 저장 전 ${pending}건`;
   document.getElementById('ad-save').disabled=!pending;
 }
 function enterAdmin(){document.body.classList.add('editing');adminbar.hidden=false;markEditable();applyEdits();updateBar();toast('글자를 눌러 고칠 수 있어요')}
@@ -1359,7 +1371,7 @@ adminEntry.addEventListener('click',async()=>{
   else{const em=f.auth.currentUser&&f.auth.currentUser.email;try{await f.auth.signOut()}catch(e){}adminErr(dbMsg(ADMIN_ERR,em))}
 });
 document.getElementById('ad-logout').addEventListener('click',async()=>{const f=fbReady();if(DRAFT.length){snackbar('저장하지 않은 수정이 있어요. 먼저 저장하거나 끝내기를 눌러 주세요');return}
-  try{if(f)await f.auth.signOut()}catch(e){}IS_ADMIN=false;SCHOOLS={};document.getElementById('admin-entry-t').textContent='관리자';exitAdmin();if(location.hash&&location.hash!=='#all')location.hash='all';renderSchool();toast('로그아웃했어요')});
+  try{if(f)await f.auth.signOut()}catch(e){}IS_ADMIN=false;SCHOOLS={};EDITS_P=[];document.getElementById('admin-entry-t').textContent='관리자';exitAdmin();if(location.hash&&location.hash!=='#all')location.hash='all';renderSchool();toast('로그아웃했어요')});
 document.getElementById('ad-import').addEventListener('click',()=>document.getElementById('ad-file').click());
 document.getElementById('ad-file').addEventListener('change',async e=>{
   const file=e.target.files&&e.target.files[0];e.target.value='';if(!file)return;
@@ -1386,12 +1398,13 @@ document.getElementById('ad-list').addEventListener('click',()=>{
 document.getElementById('ad-save').addEventListener('click',async()=>{
   const btn=document.getElementById('ad-save');btn.disabled=true;btn.textContent='저장 중…';
   // 저장 목록 정리: 되돌리기(같은 문장)는 빼고, 같은 원문은 마지막 것만
-  const merged=new Map();EDITS.concat(DRAFT).forEach(e=>{if(e.from===e.to)merged.delete(e.from);else merged.set(e.from,{from:e.from,to:e.to})});
-  const next=[...merged.values()];
+  const merged=new Map();EDITS.concat(EDITS_P.map(e=>({from:e.from,to:e.to,p:1})),DRAFT).forEach(e=>{if(e.from===e.to)merged.delete(e.from);else merged.set(e.from,e.p?{from:e.from,to:e.to,p:1}:{from:e.from,to:e.to})});
+  const all=[...merged.values()],next=all.filter(e=>!e.p),nextP=all.filter(e=>e.p).map(e=>({from:e.from,to:e.to}));
   try{
     const f=fbReady();if(!f||!IS_ADMIN)throw {code:'not_granted'};
+    await f.db.collection('admin').doc('edits').set({json:JSON.stringify(nextP),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
     await f.db.collection('public').doc('edits').set({json:JSON.stringify(next),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
-    EDITS=next;DRAFT=[];saveDraft();updateBar();toast('저장했어요. 사이트를 여는 모든 사람에게 반영돼요');
+    EDITS=next;EDITS_P=nextP;DRAFT=[];saveDraft();updateBar();toast(nextP.length?'저장했어요. 학교 탭에서 고친 글은 관리자에게만 보여요':'저장했어요. 사이트를 여는 모든 사람에게 반영돼요');
   }catch(err){
     const c=err&&err.code;
     const msg=c==='not_writer'||c==='not_granted'?'관리자로 로그인해야 저장할 수 있어요':c==='conflict'?'다른 곳에서 먼저 저장해서 새 버전을 불러와요':c==='capability_disabled'?'공개 링크에서는 저장할 수 없어요. claude.ai에서 열어 주세요':'저장하지 못했어요. 잠시 뒤 다시 눌러 주세요';
