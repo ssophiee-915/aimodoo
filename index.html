@@ -54,6 +54,55 @@ nav.top .viewsw .tabs a{flex:none}
 .eyebrow,.cat,.ask,.faq-meta,.tool .kind,.school-tag{font-size:max(13px,.8rem)}
 details p,details li,.note,.others,.lead{max-width:46em}
 </style>
+<style id="expect-css">
+#expect{margin-top:56px}
+.ex-head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+.ex-ttl{min-width:0;flex:1 1 360px}.ex-ttl h2{margin-bottom:6px}
+.ex-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ex-live{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;color:var(--muted)}
+.ex-live i{width:8px;height:8px;border-radius:50%;background:#c9c9c9}.ex-live.on i{background:#2fae6b;box-shadow:0 0 0 4px rgba(47,174,107,.18)}
+.ex-sidchip{font-size:.84rem;color:var(--muted)}.ex-sidchip b{color:var(--ink);font-weight:600}
+#expect .ex-close,#expect .ex-side{display:none}
+@media (max-width:600px){#expect:not(.big) #ex-big{display:none}}
+.ex-body{margin-top:18px}
+.ex-form{display:grid;gap:8px;max-width:720px}
+.ex-form textarea{font:inherit;font-size:1rem;line-height:1.5;width:100%;resize:vertical;min-height:64px;padding:12px 14px;border-radius:14px;border:1px solid var(--glass-line);background:var(--surface);color:var(--ink)}
+.ex-form textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.ex-row{display:flex;justify-content:space-between;align-items:center;gap:10px}.ex-n{font-size:.84rem;color:var(--muted)}
+.ex-row .btn{min-height:42px;padding:8px 22px}
+.ex-mine{font-size:.9rem;color:var(--accent);margin:10px 0 0}
+.ex-link{font:inherit;font-size:.88rem;border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;padding:4px}
+.ex-count{margin:22px 0 10px;font-size:.9rem;color:var(--muted)}
+.ex-wall{columns:3 220px;column-gap:12px}
+.ex-card{break-inside:avoid;position:relative;margin:0 0 12px;padding:14px 16px;border-radius:16px;border:1px solid var(--glass-line);background:color-mix(in srgb,var(--c,var(--accent)) 11%,var(--surface));box-shadow:0 8px 20px -18px rgba(0,0,0,.4)}
+.ex-card p{margin:0;font-size:1rem;line-height:1.55;text-wrap:pretty;overflow-wrap:anywhere}
+.ex-card.me{outline:2px solid var(--accent);outline-offset:-1px}
+.ex-card.new{animation:exIn .5s ease-out}
+@keyframes exIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.ex-card.c1{--c:#e9b949}.ex-card.c2{--c:#4b8fd6}.ex-card.c3{--c:#e0795a}.ex-card.c4{--c:#8a6fd1}
+.ex-x{position:absolute;top:4px;right:4px;width:32px;height:32px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-size:1.2rem;line-height:1;cursor:pointer}
+.ex-x:hover{background:var(--glass)}
+.ex-card:has(.ex-x) p{padding-right:22px}
+.ex-empty{color:var(--muted);font-size:.95rem;padding:18px;border:1px dashed var(--line);border-radius:16px;column-span:all}
+/* 크게 띄우기 */
+body.ex-lock{overflow:hidden}
+#expect.big{position:fixed;inset:0;z-index:90;margin:0;padding:clamp(16px,3vw,44px);overflow:auto;background:var(--bg);display:flex;flex-direction:column}
+#expect.big .eyebrow,#expect.big .lead,#expect.big .ex-form,#expect.big .ex-mine,#expect.big #ex-big{display:none}
+#expect.big .ex-close{display:inline-flex}
+#expect.big{background:radial-gradient(70vw 50vw at 0% 0%,var(--g1,transparent),transparent 70%),radial-gradient(60vw 40vw at 100% 100%,var(--g2,transparent),transparent 70%),var(--bg)}
+#expect.big .ex-ttl h2{font-size:clamp(1.8rem,3.4vw,2.8rem);margin:0}
+#expect.big .ex-body{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,22vw,300px);gap:28px;align-items:start;flex:1}
+#expect.big .ex-main{order:1;min-width:0}
+#expect.big .ex-side{order:2;display:block;position:sticky;top:0;text-align:center;background:var(--surface);border:1px solid var(--glass-line);border-radius:20px;padding:18px}
+#expect.big .ex-count{margin-top:0;font-size:1.05rem}
+#expect.big .ex-wall{columns:3 260px}
+#expect.big .ex-card p{font-size:clamp(1.05rem,1.6vw,1.35rem)}
+.ex-qr{width:100%;aspect-ratio:1;background:#fff;border-radius:12px;padding:6px}.ex-qr svg{display:block;width:100%;height:100%}
+.ex-url{font-size:.86rem;color:var(--accent);margin:12px 0 4px;word-break:normal;overflow-wrap:anywhere}
+.ex-howto{font-size:.9rem;color:var(--muted);margin:0}
+@media (max-width:760px){#expect.big .ex-body{grid-template-columns:1fr}#expect.big .ex-side{order:0;position:static;max-width:280px;margin:0 auto}}
+@media (prefers-reduced-motion:reduce){.ex-card.new{animation:none}}
+</style>
 </head><body>
 <title>아이모두 컨설팅 길잡이</title>
 <meta name="claude:search" content="학교를 찾아가는 아이모두 활용 컨설팅의 길잡이 사이트예요. 오늘 할 일, 활동, 따라 하기, 도구 모음, 생각거리, 도움말 탭이 있고, 활동 탭에서 우리 교실의 한 장면과 내 수업에 맞는 도구 찾기를 QR로 진행해요. 숲빛 그라데이션 위의 유리 카드 디자인이고, 연수 안내서나 컨설팅 운영안처럼 쓰여요.">
@@ -624,22 +673,37 @@ body.editing [data-edited]{box-shadow:inset 0 -3px 0 var(--marker)}
   <div class="flow" id="agenda"></div>
 </section>
 
-<section id="takeaway">
-  <p class="eyebrow">오늘 가져갈 것</p>
-  <h2>오늘 이것만 챙겨 가세요</h2>
-  <div class="todo">
-    <label><input type="checkbox" id="k1"><span>혼자서도 아이모두에 로그인할 수 있어요</span></label>
-    <label><input type="checkbox" id="k2"><span>막히면 누구에게 물어볼지 알아요</span></label>
-    <label><input type="checkbox" id="k3"><span>내 수업 반을 만들고 구글 클래스룸과 잇는 순서를 알아요</span></label>
-    <label><input type="checkbox" id="k4"><span>다음 수업에 써 볼 도구를 하나 정했어요</span></label>
-    <label><input type="checkbox" id="k5"><span>학생과 함께 쓸 때는 패들렛 대신 퀴즈앤·캔바를 쓴다는 걸 알아요</span></label>
+<section id="expect" aria-labelledby="ex-title">
+  <div class="ex-head">
+    <div class="ex-ttl">
+      <p class="eyebrow">오늘의 기대</p>
+      <h2 id="ex-title">오늘 연수를 통해 기대하는 점</h2>
+      <p class="lead">한 줄이면 충분해요. 이름 없이 올라가고, 모두의 화면에 바로 함께 보여요.</p>
+    </div>
+    <div class="ex-tools">
+      <span class="ex-live" id="ex-live"><i></i><span>연결 중</span></span>
+      <span class="ex-sidchip">차시 코드 <b id="ex-sid">-</b></span>
+      <button class="tbtn" type="button" id="ex-big"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg>QR과 함께 크게 띄우기</button>
+      <button class="tbtn ex-close" type="button" id="ex-close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>닫기</button>
+    </div>
+  </div>
+  <div class="ex-body">
+    <aside class="ex-side" aria-label="휴대폰으로 참여하기">
+      <div class="ex-qr" id="ex-qr"></div>
+      <p class="ex-url" id="ex-url"></p>
+      <p class="ex-howto">휴대폰 카메라로 비추고 한 줄 남겨 주세요</p>
+    </aside>
+    <div class="ex-main">
+      <form class="ex-form" id="ex-form" autocomplete="off">
+        <textarea id="ex-in" maxlength="100" rows="2" placeholder="예: 우리 교과 수업에 바로 써 볼 도구 하나를 찾고 싶어요" aria-label="오늘 연수를 통해 기대하는 점"></textarea>
+        <div class="ex-row"><span class="ex-n" id="ex-n">0/100</span><button class="btn" type="submit" id="ex-send">올리기</button></div>
+      </form>
+      <p class="ex-mine" id="ex-mine" hidden>내 기대가 올라갔어요. 다시 쓰고 올리면 바뀌어요. <button type="button" class="ex-link" id="ex-del">내 기대 지우기</button></p>
+      <p class="ex-count" id="ex-count"></p>
+      <div class="ex-wall" id="ex-wall" aria-live="polite"></div>
+    </div>
   </div>
 </section>
-
-<details class="prep-fold" id="prep-fold">
-  <summary>방문 전 점검 <span>컨설턴트용</span></summary>
-  <div class="prep" id="prep"></div>
-</details>
 </div>
 
 <div class="panel" data-panel="act" hidden>
@@ -651,7 +715,7 @@ body.editing [data-edited]{box-shadow:inset 0 -3px 0 var(--marker)}
     <label for="act-sid">차시 코드</label>
     <input id="act-sid" type="text" maxlength="40" placeholder="예: jayeon-1209" autocomplete="off">
     <button class="tbtn" type="button" id="act-sid-ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>적용</button>
-    <span class="mini" id="act-sid-note">학교·날짜마다 바꾸면 응답이 섞이지 않아요. 두 활동은 같은 코드를 써야 앞 활동의 선택이 이어져요.</span>
+    <span class="mini" id="act-sid-note">비워 두면 오늘 날짜로 자동으로 정해져요(예: open-1209). 첫 화면의 ‘기대하는 점’과 두 활동이 같은 코드를 함께 써요.</span>
   </div>
   <div class="act-cards">
     <article class="act-card">
@@ -884,6 +948,7 @@ body.editing [data-edited]{box-shadow:inset 0 -3px 0 var(--marker)}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
+<script src="qr.js"></script>
 <script>
 const TOOLS=[
  {n:"퀴즈앤",f:"engage",k:"참여·협업",d:"한국형 참여형 퀴즈·게시판 플랫폼.",u:"SHOW 실시간 퀴즈, BOARD 담벼락·그룹·워드클라우드, VIDEO 영상 퀴즈.",g:"학생 공유 가능. 패들렛 대신 쓰기 좋아요."},
@@ -1087,7 +1152,7 @@ function renderSchool(){
   document.getElementById('agenda').innerHTML=S.agenda.map((a,i)=>`<a href="#" data-to="${a.to||''}"><span class="n">${i+1}</span><h3>${a.title}</h3><p>${a.desc}</p><span class="tag${a.ask?' ask':''}">${a.tag}</span></a>`).join('');
   // 준비 상태
   const stTxt={wait:['wait','확인 전'],ok:['ok','완료'],no:['no','조치 필요'],check:['wait','방문 전 확인']};
-  document.getElementById('prep').innerHTML=`<p style="color:var(--muted);font-size:.92rem">${S.isAll?'방문 전에 학교관리자에게 확인할 것':'학교 준비 상태'} · 미리 되어 있어야 시연할 때 막히지 않아요.</p><ul>${S.prep.map(x=>{const [c,l]=stTxt[x.st]||stTxt.wait;return `<li><div>${x.item}<small>${x.how}</small></div><span class="st ${c}">${l}</span></li>`}).join('')}</ul>`;
+  const prepEl=document.getElementById('prep');if(prepEl)prepEl.innerHTML=`<p style="color:var(--muted);font-size:.92rem">${S.isAll?'방문 전에 학교관리자에게 확인할 것':'학교 준비 상태'} · 미리 되어 있어야 시연할 때 막히지 않아요.</p><ul>${S.prep.map(x=>{const [c,l]=stTxt[x.st]||stTxt.wait;return `<li><div>${x.item}<small>${x.how}</small></div><span class="st ${c}">${l}</span></li>`}).join('')}</ul>`;
   // 교과
   renderSubjects(S);
   // 설문 링크
@@ -1204,14 +1269,15 @@ renderSchool();showStation('s1');
 /* ===== 활동 탭: 진행자·참여 화면을 길잡이 안에서 열기 ===== */
 const actSidIn=document.getElementById('act-sid'),actStage=document.getElementById('act-stage'),actFrame=document.getElementById('act-frame');
 const cleanSid=v=>String(v||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,40);
-let ACT_SID=cleanSid(store.get('act-sid'))||'';actSidIn.value=ACT_SID;
+const URL_SID=cleanSid(new URLSearchParams(location.search).get('s'));if(URL_SID)store.set('act-sid',URL_SID);
+let ACT_SID=URL_SID||cleanSid(store.get('act-sid'))||'';actSidIn.value=ACT_SID;
 const ACT_NAME={scene:'우리 교실의 한 장면',tools:'내 수업에 맞는 도구 찾기'};
-function actURL(which,mode){return which+'.html?s='+encodeURIComponent(ACT_SID||'open')+(mode==='host'?'#host':'')}
+function actURL(which,mode){return which+'.html?s='+encodeURIComponent(curSid())+(mode==='host'?'#host':'')}
 function refreshActLinks(){document.querySelectorAll('[data-open]').forEach(a=>a.href=actURL(a.dataset.open,'host'))}
 function openAct(which,mode){
   actStage.hidden=false;actFrame.src=actURL(which,mode);
   document.getElementById('act-stage-name').textContent=ACT_NAME[which];
-  document.getElementById('act-stage-mode').textContent=(mode==='host'?'진행자 화면':'참여 화면 미리보기')+' · 차시 코드 '+(ACT_SID||'open');
+  document.getElementById('act-stage-mode').textContent=(mode==='host'?'진행자 화면':'참여 화면 미리보기')+' · 차시 코드 '+curSid();
   actStage.dataset.which=which;actStage.dataset.mode=mode;
   requestAnimationFrame(()=>actScroll(true));
 }
@@ -1222,8 +1288,8 @@ function actScroll(smooth){
 }
 actFrame.addEventListener('load',()=>{if(!actStage.hidden&&Math.abs(actStage.getBoundingClientRect().top-((document.querySelector('nav.top')||{getBoundingClientRect:()=>({height:72})}).getBoundingClientRect().height+14))>40)actScroll(false)});
 document.getElementById('act-sid-ok').addEventListener('click',()=>{
-  ACT_SID=cleanSid(actSidIn.value);actSidIn.value=ACT_SID;store.set('act-sid',ACT_SID||null);refreshActLinks();
-  toast(ACT_SID?`차시 코드 ‘${ACT_SID}’로 바꿨어요`:'차시 코드를 비웠어요');
+  ACT_SID=cleanSid(actSidIn.value);actSidIn.value=ACT_SID;store.set('act-sid',ACT_SID||null);refreshActLinks();exStart();
+  toast(ACT_SID?`차시 코드 ‘${ACT_SID}’로 바꿨어요`:`차시 코드를 비웠어요. 자동 코드 ‘${autoSid()}’를 써요`);
   if(!actStage.hidden)openAct(actStage.dataset.which,actStage.dataset.mode);
 });
 actSidIn.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('act-sid-ok').click()});
@@ -1290,7 +1356,7 @@ let EDITS=[];          // 저장된 수정
 let DRAFT=[];          // 저장 전 수정(관리자 모드에서 만든 것)
 let applying=false;
 const EDIT_SEL='.tlab,h1,h2,h3,p,li,td,summary,dt,dd,label>span,.fo-card b,.slot h3,.stepper b,.stepper span,.banner span,.eyebrow,.meta span,.tool .kind,.flow h3';
-const SKIP='script,style,#adminbar,#modal,.toast,.snack,svg,input,textarea,pre,#drawer';
+const SKIP='script,style,#adminbar,#modal,.toast,.snack,svg,input,textarea,pre,#drawer,#ex-wall,.ex-side,.ex-mine,.ex-count,.ex-live,.ex-sidchip';
 let EDITS_P=[];        // 학교 탭에서 고친 글(관리자만 보고, admin/edits 에 저장)
 const PRIV_SEL='#tabs,#h-title,#h-meta,#h-focus,#h-survey,#agenda,#prep,#subjects,#pick,#pick-label,#forms,[data-school-name]';
 const SKIP_APPLY=SKIP.replace(',#drawer','');
@@ -1330,7 +1396,7 @@ async function loadAdmin(){
   try{const d=await f.db.collection('admin').doc('schools').get();IS_ADMIN=true;
     if(d.exists){const j=JSON.parse(d.data().json||'{}');if(j&&typeof j==='object'&&!Array.isArray(j))SCHOOLS=j}
     try{const pe=await f.db.collection('admin').doc('edits').get();if(pe.exists){const j=JSON.parse(pe.data().json||'[]');if(Array.isArray(j))EDITS_P=j.filter(okEdit)}}catch(e){console.error(e)}
-    document.getElementById('admin-entry-t').textContent='관리자 모드';renderSchool();return true}
+    document.getElementById('admin-entry-t').textContent='관리자 모드';renderSchool();try{exRender()}catch(e){}return true}
   catch(e){IS_ADMIN=false;ADMIN_ERR=e;console.error(e);return false}
 }
 let ADMIN_ERR=null;
@@ -1349,6 +1415,92 @@ function dbMsg(e,email){const c=(e&&e.code)||'',m=String(e&&e.message||'');
   if(c==='unavailable')return 'Firestore에 연결하지 못했어요. 데이터베이스를 만들었는지 확인하고 다시 눌러 주세요.';
   return '관리자 확인에 실패했어요 ('+(c||m||'알 수 없는 오류')+')';}
 (function(){const f=fbReady();if(!f)return;f.auth.onAuthStateChanged(u=>{if(u&&!u.isAnonymous&&!IS_ADMIN)loadAdmin()})})();
+/* ===== 오늘 연수를 통해 기대하는 점: 이름 없이 실시간 나눔 ===== */
+const EX_MAX=100,exSec=document.getElementById('expect'),exIn=document.getElementById('ex-in'),exWall=document.getElementById('ex-wall');
+let exSid='',exUnsub=null,exUid=null,exList=[],exMode='',exSeen=new Set(),exFirst=true,exAnonBusy=false;
+function autoSid(){const d=new Date(),p=n=>String(n).padStart(2,'0');return 'open-'+p(d.getMonth()+1)+p(d.getDate())}
+function curSid(){return ACT_SID||autoSid()}
+const exEsc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function exURL(){return location.href.split(/[?#]/)[0]+'?s='+encodeURIComponent(exSid)+'#expect'}
+function exLive(t,on){const el=document.getElementById('ex-live');el.classList.toggle('on',!!on);el.lastElementChild.textContent=t}
+function exHue(id){let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;return 'c'+(h%5)}
+function exRender(){
+  const mine=exList.find(x=>x.id===exUid),n=exList.length;
+  document.getElementById('ex-mine').hidden=!mine;
+  document.getElementById('ex-send').textContent=mine?'바꿔 올리기':'올리기';
+  document.getElementById('ex-count').textContent=n?`지금까지 ${n}개의 기대가 올라왔어요`:'';
+  exWall.innerHTML=n?exList.map(x=>{const fresh=!exFirst&&!exSeen.has(x.id+'|'+x.text);
+    return `<div class="ex-card ${exHue(x.id)}${x.id===exUid?' me':''}${fresh?' new':''}"><p>${exEsc(x.text)}</p>${(IS_ADMIN||x.id===exUid)?`<button class="ex-x" type="button" data-del="${exEsc(x.id)}" aria-label="이 기대 지우기" title="지우기">×</button>`:''}</div>`}).join('')
+    :'<p class="ex-empty">아직 올라온 기대가 없어요. 첫 번째로 남겨 주세요.</p>';
+  exSeen=new Set(exList.map(x=>x.id+'|'+x.text));exFirst=false;
+}
+function exLocalKey(){return 'ex-demo:'+exSid}
+function exLocalLoad(){let a=[];try{a=JSON.parse(store.get(exLocalKey())||'[]')}catch(e){}exList=Array.isArray(a)?a:[];exUid='me';exRender()}
+function exLocalSave(){store.set(exLocalKey(),JSON.stringify(exList))}
+function exCol(f){return f.db.collection('sessions').doc(exSid).collection('expects')}
+function exErr(e){const c=e&&e.code;return c==='permission-denied'?'연결 안 됨 · Firestore 규칙에 기대 나눔 칸을 추가해 주세요':'연결이 끊겼어요 · 이 기기에만 저장 중'}
+function exStart(force){
+  const sid=curSid();document.getElementById('ex-sid').textContent=sid;
+  if(!force&&sid===exSid&&exMode)return;
+  exSid=sid;exFirst=true;if(exUnsub){try{exUnsub()}catch(e){}exUnsub=null}
+  const f=fbReady(),u=f&&f.auth.currentUser;
+  if(!f){exMode='local';exLive('미리보기 모드 · 이 기기에만 저장',false);exLocalLoad();exQR();return}
+  if(!u){exMode='wait';exLive('연결 중',false);exQR();return}
+  exUid=u.uid;exMode='live';
+  try{exUnsub=exCol(f).orderBy('updatedAt','desc').limit(300).onSnapshot(snap=>{
+    exLive('실시간 연결됨',true);
+    exList=snap.docs.map(d=>{const v=d.data({serverTimestamps:'estimate'});return {id:d.id,text:String(v.text||'').slice(0,EX_MAX)}}).filter(x=>x.text);
+    exRender()},err=>{console.error(err);exLive(exErr(err),false);exMode='local';exLocalLoad()})}
+  catch(e){console.error(e);exLive('연결 안 됨 · 이 기기에만 저장 중',false);exMode='local';exLocalLoad()}
+  exQR();
+}
+function exQR(){
+  const url=exURL(),box=document.getElementById('ex-qr'),ue=document.getElementById('ex-url');ue.textContent='';
+  url.replace(/^https?:\/\//,'').replace(/([\/?#])/g,'\n$1').split('\n').forEach((t,i)=>{if(i)ue.appendChild(document.createElement('wbr'));const sp=document.createElement('span');sp.style.whiteSpace='nowrap';sp.textContent=t;ue.appendChild(sp)});
+  if(typeof qrcode!=='function'){box.innerHTML='';return}
+  try{const q=qrcode(0,'M');q.addData(url);q.make();const n=q.getModuleCount(),m=2;let d='';
+    for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c+m} ${r+m}h1v1h-1z`;
+    box.innerHTML=`<svg viewBox="0 0 ${n+m*2} ${n+m*2}" shape-rendering="crispEdges" role="img" aria-label="기대 남기기 주소 QR 코드"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#0d1f17"/></svg>`}catch(e){console.error(e);box.innerHTML=''}
+}
+async function exSend(){
+  const text=exIn.value.replace(/\s+/g,' ').trim().slice(0,EX_MAX);if(!text){exIn.focus();return}
+  const btn=document.getElementById('ex-send');btn.disabled=true;
+  try{
+    if(exMode==='live'){const f=fbReady();await exCol(f).doc(exUid).set({text,updatedAt:firebase.firestore.FieldValue.serverTimestamp()})}
+    else{exList=[{id:'me',text}].concat(exList.filter(x=>x.id!=='me'));exLocalSave();exRender()}
+    exIn.value='';exCount();toast('기대를 올렸어요');
+  }catch(e){console.error(e);snackbar(e&&e.code==='permission-denied'?'올리지 못했어요. 관리자가 Firestore 규칙을 새로 게시해야 해요':'올리지 못했어요. 잠시 뒤 다시 눌러 주세요')}
+  finally{btn.disabled=false}
+}
+async function exDelete(id){
+  try{
+    if(exMode==='live'){await exCol(fbReady()).doc(id).delete()}
+    else{exList=exList.filter(x=>x.id!==id);exLocalSave();exRender()}
+    toast('지웠어요');
+  }catch(e){console.error(e);snackbar('지우지 못했어요')}
+}
+function exCount(){document.getElementById('ex-n').textContent=`${exIn.value.length}/${EX_MAX}`}
+exIn.addEventListener('input',exCount);
+exIn.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();exSend()}});
+document.getElementById('ex-form').addEventListener('submit',e=>{e.preventDefault();exSend()});
+document.getElementById('ex-del').addEventListener('click',()=>exDelete(exUid));
+exWall.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b)exDelete(b.dataset.del)});
+function exBig(on){exSec.classList.toggle('big',on);document.body.classList.toggle('ex-lock',on);if(on){exQR();document.getElementById('ex-close').focus()}else document.getElementById('ex-big').focus()}
+document.getElementById('ex-big').addEventListener('click',()=>exBig(true));
+document.getElementById('ex-close').addEventListener('click',()=>exBig(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&exSec.classList.contains('big'))exBig(false)});
+function exGo(){showTab('overview');requestAnimationFrame(()=>{const nav=document.querySelector('nav.top');scrollTo({top:Math.max(0,exSec.getBoundingClientRect().top+scrollY-(nav?nav.getBoundingClientRect().height:72)-14)})})}
+addEventListener('hashchange',()=>{setTimeout(()=>{actSidIn.placeholder='비우면 자동: '+autoSid();refreshActLinks();exStart();if(location.hash==='#expect')exGo()},0)});
+actSidIn.placeholder='비우면 자동: '+autoSid();refreshActLinks();
+(function(){const f=fbReady();
+  if(f){f.auth.onAuthStateChanged(u=>{
+    if(!u){if(!exAnonBusy){exAnonBusy=true;f.auth.signInAnonymously().catch(e=>{console.error(e);exLive('연결 안 됨 · 익명 로그인을 켜 주세요',false)}).finally(()=>{exAnonBusy=false})}return}
+    try{if(u.uid!==exUid||exMode!=='live')exStart(true);else exRender()}catch(e){console.error(e);exLive('연결 안 됨',false)}
+  })}
+  exStart();
+  if(location.hash==='#expect')setTimeout(exGo,300);
+})();
+
 
 function textNodesOf(el){const out=[];const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))out.push(n);return out}
 function markEditable(){
