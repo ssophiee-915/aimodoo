@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>내 수업에 맞는 도구 찾기</title>
+<meta name="claude:search" content="아이모두 컨설팅에서 쓰는 활동 페이지예요. 앞 활동에서 고른 받고 싶은 도움을 다시 보고, 강사가 고른 도구 카드 3~4개를 살펴본 뒤, 함께 체험할 도구와 이유에 투표하고, 공통 미션을 해 본 다음 내 수업에 맞는지 판단해요. 진행자 화면에는 QR, 도구 고르기, 투표 결과, 미션, 판단 결과가 있어요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap">
+<style>
+/* VOICE: 동료 교사에게 건네는 말투, 한 화면에 한 가지 선택
+   IDEA: 공구함에서 도구를 꺼내 내 수업에 대 보는 장면, 도구는 인기 순이 아니라 '내 필요'에 맞춰 봄
+   PICTURE: 도구 카드 3~4장, 투표 뒤에는 같은 자리에 득표와 이유가 쌓임
+   COLOUR/TYPE: 숲초록 하나와 형광 노랑 강조, 둥근 고딕(Jua 제목·고운돋움 본문)
+   LAYOUT: 참여자는 휴대폰 한 손 기준, 진행자는 프로젝터용 넓은 화면 */
+:root{
+  --bg:#F3F6F2;--surface:#FFFFFF;--ink:#16231D;--muted:#56675E;--line:#D6DFD8;
+  --accent:#1D6A50;--accent-2:#2C8C78;--accent-soft:#E2F0E9;--marker:#F1CF4B;--marker-ink:#3A2E00;--warm:#FBEFC2;
+  --g1:#CFEBDD;--g2:#FBEFC2;--g3:#D4E8F0;--shadow:0 10px 28px -14px rgba(22,52,40,.25);
+  --f-d:"Jua","Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-b:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1713;--surface:#18231D;--ink:#E7EFE9;--muted:#9DB0A5;--line:#2A3A31;--accent:#6FC7A2;--accent-2:#4FB3A0;--accent-soft:#1D3328;--marker:#E9C743;--marker-ink:#2A2100;--warm:#3A3216;--g1:#14382A;--g2:#3A3216;--g3:#123040;--shadow:0 12px 30px -14px rgba(0,0,0,.6);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1713;--surface:#18231D;--ink:#E7EFE9;--muted:#9DB0A5;--line:#2A3A31;--accent:#6FC7A2;--accent-2:#4FB3A0;--accent-soft:#1D3328;--marker:#E9C743;--marker-ink:#2A2100;--warm:#3A3216;--g1:#14382A;--g2:#3A3216;--g3:#123040;--shadow:0 12px 30px -14px rgba(0,0,0,.6);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(70vw 50vw at 0% 0%,var(--g1),transparent 70%),radial-gradient(60vw 40vw at 100% 10%,var(--g2),transparent 70%),radial-gradient(80vw 50vw at 50% 100%,var(--g3),transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font:16.5px/1.6 var(--f-b);overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:var(--f-d);font-weight:400;line-height:1.25;margin:0;text-wrap:balance;word-break:keep-all}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--marker);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+.bar .in{max-width:640px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.bar .name{font-family:var(--f-d);font-size:1.05rem;flex:1 0 auto;white-space:nowrap}
+.bar .conn{order:3;flex-basis:100%}
+.steps{display:flex;gap:5px}
+.steps i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-d);font-size:.8rem;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.steps i.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.steps i.done{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.conn{font-size:.75rem;color:var(--muted);display:flex;align-items:center;gap:5px;white-space:nowrap}
+.conn::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.conn.live::before{background:#2FA36B}
+main.p{max-width:640px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.screen{display:flex;flex-direction:column;gap:18px;animation:rise .25s ease-out}
+@keyframes rise{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+.kicker{font-size:.85rem;color:var(--accent);font-weight:700}
+.screen h2{font-size:clamp(1.5rem,6vw,1.9rem)}
+.lead{font-size:1.05rem}
+.sub{color:var(--muted);font-size:.95rem}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-family:var(--f-d);font-size:1.12rem;cursor:pointer;box-shadow:var(--shadow);text-decoration:none}
+.btn:disabled{opacity:.42;cursor:default;box-shadow:none}
+.btn.ghost{background:var(--surface);color:var(--accent);border:1.5px solid var(--accent);box-shadow:none}
+.need{background:var(--warm);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.need .lab{font-size:.8rem;color:var(--muted)}
+.need b{font-family:var(--f-d);font-weight:400;font-size:1.15rem;line-height:1.4}
+.need .sc{font-size:.9rem}
+.need.slim{padding:10px 14px;gap:2px;position:sticky;top:96px;z-index:3;box-shadow:var(--shadow)}
+.need.slim b{font-size:1rem}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%;min-height:52px;border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 14px;cursor:pointer;font-size:1rem;line-height:1.45}
+.opt .mk{flex:none;width:22px;height:22px;margin-top:1px;border:2px solid var(--line);border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.75rem}
+.opt[aria-checked="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent-soft) 70%,var(--surface))}
+.opt[aria-checked="true"] .mk{background:var(--accent);border-color:var(--accent)}
+.opt[aria-checked="true"] .mk::after{content:"✓"}
+.mini-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mini-cards button{border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.82rem;line-height:1.3;text-align:center;word-break:keep-all}
+.mini-cards button span{font-size:1.4rem}
+.mini-cards button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent-soft) 70%,var(--surface))}
+.sep{font-size:.8rem;color:var(--muted);margin:6px 2px 0}
+</style>
+
+<header class="bar" id="pbar">
+  <div class="in">
+    <span class="name">내 수업에 맞는 도구 찾기</span>
+    <span class="conn" id="conn">연결 준비 중</span>
+    <div class="steps" id="steps" aria-label="진행 단계"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div>
+  </div>
+</header>
+
+<main class="p" id="pmain">
+  <section class="screen" id="v-need">
+    <p class="kicker">① 내 필요 확인하기</p>
+    <h2>어떤 도움을 받고 싶으셨나요?</h2>
+    <p class="lead">그 도움을 줄 수 있을지 생각하며 도구를 살펴보세요.</p>
+    <div class="need" id="need-box"></div>
+    <div id="need-pick" hidden style="display:flex;flex-direction:column;gap:12px">
+      <p class="sub">앞 활동의 기록이 이 기기에 없어요. 가장 가까운 장면을 고르고, 받고 싶은 도움을 하나 골라 주세요.</p>
+      <div class="mini-cards" id="np-scenes"></div>
+      <div class="opts" id="np-helps" role="radiogroup" aria-label="받고 싶은 도움"></div>
+    </div>
+    <button class="btn" type="button" id="need-ok">도구 둘러보기</button>
+  </section>
+
+<style>
+.tcards{display:flex;flex-direction:column;gap:14px}
+.tc{background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.tc .hd{display:flex;align-items:center;gap:12px}
+.badge{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;font-family:var(--f-d);font-size:.95rem;background:linear-gradient(135deg,var(--accent),var(--accent-2));letter-spacing:-.02em}
+.tc .hd b{font-family:var(--f-d);font-weight:400;font-size:1.25rem;display:block;line-height:1.2}
+.tc .hd small{color:var(--muted);font-size:.82rem}
+.tc .lab{font-size:.78rem;color:var(--accent);font-weight:700;margin-top:2px}
+.tc ul{margin:0;padding-left:1.15em;display:grid;gap:3px;font-size:.95rem}
+.peek{background:color-mix(in srgb,var(--warm) 80%,var(--surface));border-radius:14px;padding:10px 12px;font-size:.95rem}
+.peek b{display:block;font-family:var(--f-d);font-weight:400;font-size:.92rem;color:var(--marker-ink);margin-bottom:2px}
+:root[data-theme="dark"] .peek b{color:var(--marker)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .peek b{color:var(--marker)}}
+.caution{font-size:.86rem;color:#B4442E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .caution{color:#F08B74}}
+:root[data-theme="dark"] .caution{color:#F08B74}
+.tc .foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;border-top:1px dashed var(--line);padding-top:10px}
+.tc .where{font-size:.85rem;color:var(--muted)}
+.lnk{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--accent);color:var(--accent);text-decoration:none;font-family:var(--f-d);font-size:.95rem}
+.marks{display:flex;gap:6px}
+.marks button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:4px 12px;cursor:pointer;font-size:.85rem;color:var(--muted);min-height:36px}
+.marks button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+</style>
+  <section class="screen" id="v-browse" hidden>
+    <p class="kicker">② 도구 둘러보기</p>
+    <h2>익숙한 도구 하나, 처음 보거나 궁금한 도구 하나를 살펴보세요</h2>
+    <div class="need slim" id="need-slim"></div>
+    <p class="sub">카드마다 2~3분짜리 탐색 미션이 있어요. 아이모두에 로그인한 뒤 도구모음에서 열면 따로 가입하지 않아도 돼요.</p>
+    <div class="tcards" id="tcards"></div>
+    <button class="btn" type="button" data-go="vote">함께 체험할 도구 고르기</button>
+  </section>
+
+<style>
+.tpick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tpick button{border:1.5px solid var(--line);background:var(--surface);border-radius:16px;padding:12px;cursor:pointer;display:flex;align-items:center;gap:10px;text-align:left;min-height:64px}
+.tpick button b{font-family:var(--f-d);font-weight:400;font-size:1.05rem;line-height:1.25}
+.tpick button[aria-checked="true"]{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.tpick .badge{width:36px;height:36px;border-radius:11px;font-size:.8rem}
+.res{display:flex;flex-direction:column;gap:10px}
+.rc{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.rc.mine{border-color:var(--accent)}
+.rc .hd{display:flex;align-items:center;gap:10px}
+.rc .hd b{font-family:var(--f-d);font-weight:400;font-size:1.08rem}
+.rc .hd em{margin-left:auto;font-style:normal;font-family:var(--f-d);color:var(--accent);font-size:1.2rem;font-variant-numeric:tabular-nums}
+.rc .badge{width:32px;height:32px;border-radius:10px;font-size:.75rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.84rem;background:var(--accent-soft);border-radius:999px;padding:3px 10px;line-height:1.4}
+.chip b{color:var(--accent);margin-left:4px}
+.empty{font-size:.85rem;color:var(--muted)}
+.mine-tag{font-size:.72rem;background:var(--accent);color:#fff;border-radius:999px;padding:1px 8px}
+.done-box{display:flex;flex-direction:column;gap:6px;background:var(--warm);border-radius:18px;padding:14px 16px}
+.done-box p{font-family:var(--f-d);font-size:1.08rem}
+</style>
+  <section class="screen" id="v-vote" hidden>
+    <p class="kicker">③ 함께 체험할 도구 고르기</p>
+    <h2>내 수업의 그 장면에 적용해 보고 싶은 도구는 무엇인가요?</h2>
+    <div id="vote-form" style="display:flex;flex-direction:column;gap:16px">
+      <div class="tpick" id="vt-tools" role="radiogroup" aria-label="도구"></div>
+      <p class="kicker" style="color:var(--ink)">그 도구를 고른 이유 하나</p>
+      <div class="opts" id="vt-reasons" role="radiogroup" aria-label="고른 이유"></div>
+      <button class="btn" type="button" id="vote-ok" disabled>이 도구에 투표할게요</button>
+    </div>
+    <div id="vote-res" hidden style="display:flex;flex-direction:column;gap:14px">
+      <div class="done-box"><p>투표했어요. 다른 선생님들은 어떤 도움을 기대하며 골랐을까요?</p><span class="sub">많이 받은 순서가 아니라 카드 순서대로 보여요.</span></div>
+      <p class="sub" id="vote-total"></p>
+      <div class="res" id="vote-list" aria-live="polite"></div>
+      <div class="row2" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <button class="btn ghost" type="button" id="vote-edit">투표 바꾸기</button>
+        <button class="btn" type="button" data-go="try">함께 써보기</button>
+      </div>
+    </div>
+  </section>
+
+<style>
+.mission{background:var(--surface);border:1.5px solid var(--accent);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.mission .hd{display:flex;align-items:center;gap:12px}
+.mission .hd b{font-family:var(--f-d);font-weight:400;font-size:1.3rem}
+.mission dt{font-size:.8rem;color:var(--accent);font-weight:700}
+.mission dd{margin:2px 0 0}
+.mission ol{margin:4px 0 0;padding-left:1.3em;display:grid;gap:6px}
+.mission dl{margin:0;display:grid;gap:12px}
+.tie{display:flex;flex-direction:column;gap:8px;background:color-mix(in srgb,var(--warm) 80%,var(--surface));border-radius:14px;padding:12px 14px}
+.tie .tbtns{display:flex;flex-wrap:wrap;gap:6px}
+.tie .tbtns button{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;cursor:pointer;font-family:var(--f-d);min-height:40px}
+.tie .tbtns button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:#fff}
+.chk{display:flex;align-items:center;gap:10px;font-size:.95rem;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--accent)}
+</style>
+  <section class="screen" id="v-try" hidden>
+    <p class="kicker">④ 함께 써보기</p>
+    <h2 id="try-title">함께 써 볼 도구</h2>
+    <p class="sub" id="try-why"></p>
+    <div class="tie" id="try-tie" hidden></div>
+    <div class="mission" id="try-mission"></div>
+    <label class="chk"><input type="checkbox" id="try-done"> 확인할 결과까지 해 봤어요</label>
+    <button class="btn" type="button" data-go="judge">써 보고 판단하기</button>
+  </section>
+
+<style>
+.qb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:.98rem}
+.qb .tr{grid-column:1/-1;height:9px;background:var(--accent-soft);border-radius:6px;overflow:hidden}
+.qb .tr i{display:block;height:100%;background:var(--accent);border-radius:6px}
+.qb em{font-style:normal;color:var(--accent);font-family:var(--f-d);font-variant-numeric:tabular-nums}
+.qb.mine span{font-weight:700}
+.chain{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:10px}
+.chain dt{font-size:.8rem;color:var(--accent);font-weight:700}
+.chain dd{margin:2px 0 0}
+.closing{font-family:var(--f-d);font-size:1.2rem;line-height:1.5;text-align:center;padding:12px 4px}
+</style>
+  <section class="screen" id="v-judge" hidden>
+    <p class="kicker">⑤ 써 보고 판단하기</p>
+    <h2>직접 써 보니, 내 수업에서는…</h2>
+    <div id="judge-form" style="display:flex;flex-direction:column;gap:16px">
+      <div class="opts" id="jd-opts" role="radiogroup" aria-label="내 수업에서의 판단"></div>
+      <button class="btn" type="button" id="judge-ok" disabled>이렇게 판단했어요</button>
+    </div>
+    <div id="judge-res" hidden style="display:flex;flex-direction:column;gap:14px">
+      <dl class="chain" id="judge-chain"></dl>
+      <h3>함께 써 본 선생님들의 판단</h3>
+      <p class="sub" id="judge-total"></p>
+      <div style="display:flex;flex-direction:column;gap:10px" id="judge-list"></div>
+      <p class="closing">많이 고른 도구보다,<br>내 수업에 필요한 도움을 받을 수 있는지가 기준이에요.</p>
+      <button class="btn ghost" type="button" id="judge-edit">판단 바꾸기</button>
+    </div>
+  </section>
+</main>
+
+<!-- ===== 진행자 화면 (#host) ===== -->
+<style>
+body.host .bar,body.host main.p{display:none}
+.hostwrap{display:none}
+body.host .hostwrap{display:block}
+.hbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
+.hbar .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.hbar h1{font-size:1.35rem}
+.hbar .who{font-size:.9rem;color:var(--muted)}
+.htabs{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px}
+.htabs button{border:0;background:transparent;border-radius:999px;padding:8px 14px;cursor:pointer;font-family:var(--f-d);color:var(--muted);min-height:40px}
+.htabs button[aria-selected="true"]{background:var(--accent);color:#fff}
+.hmain{max-width:1240px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right,0px)) 60px max(16px,env(safe-area-inset-left,0px))}
+.hv{display:flex;flex-direction:column;gap:22px}
+.hv h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+.panel{background:color-mix(in srgb,var(--surface) 88%,transparent);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.join{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:center}
+@media (max-width:760px){.join{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.qrbox{background:#fff;border-radius:22px;padding:18px;width:min(380px,80vw);aspect-ratio:1;display:grid;place-items:center;box-shadow:var(--shadow)}
+.qrbox svg{width:100%;height:100%;display:block}
+.qrbox .noqr{color:#333;font-size:.9rem;text-align:center}
+.url{font-family:var(--f-d);font-size:clamp(1rem,2.2vw,1.5rem);word-break:break-all;color:var(--accent);background:var(--accent-soft);border-radius:14px;padding:10px 14px;display:inline-block}
+.bignum{font-family:var(--f-d);font-size:clamp(3rem,8vw,5.5rem);line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.mini{font-size:.9rem;color:var(--muted)}
+.hbtn{font:inherit;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;cursor:pointer;min-height:42px;color:var(--ink)}
+.hbtn.pri{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border-color:transparent}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.lib button{display:flex;align-items:center;gap:10px;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:16px;padding:12px;cursor:pointer;min-height:64px}
+.lib button b{font-family:var(--f-d);font-weight:400;font-size:1.05rem;display:block}
+.lib button small{color:var(--muted);font-size:.8rem}
+.lib button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent-soft) 70%,var(--surface))}
+.lib .badge{width:38px;height:38px;border-radius:12px;font-size:.8rem}
+.hres{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.hres .rc{padding:16px}
+.hres .rc .hd b{font-size:1.3rem}
+.hres .rc .hd em{font-size:1.8rem}
+.hres .rc.top{border-color:var(--marker);background:color-mix(in srgb,var(--warm) 60%,var(--surface))}
+.bigm{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px}
+@media (max-width:860px){.bigm{grid-template-columns:1fr}}
+.bigm .mission{font-size:1.15rem}
+.bigm .mission .hd b{font-size:1.8rem}
+.bigm .mission ol{gap:10px}
+.clock{font-family:var(--f-d);font-size:clamp(3.5rem,10vw,6.5rem);line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.clock.over{color:#C0563B}
+</style>
+<div class="hostwrap" id="hostview">
+  <header class="hbar"><div class="in">
+    <div><h1>내 수업에 맞는 도구 찾기 · 진행자</h1><span class="who" id="h-sess"></span></div>
+    <span class="conn" id="hconn">연결 준비 중</span>
+    <nav class="htabs" role="tablist" aria-label="진행자 화면">
+      <button type="button" role="tab" data-hv="join" aria-selected="true">입장</button>
+      <button type="button" role="tab" data-hv="pick" aria-selected="false">도구 정하기</button>
+      <button type="button" role="tab" data-hv="vote" aria-selected="false">투표</button>
+      <button type="button" role="tab" data-hv="try" aria-selected="false">함께 써보기</button>
+      <button type="button" role="tab" data-hv="judge" aria-selected="false">판단</button>
+    </nav>
+  </div></header>
+  <main class="hmain">
+    <section class="hv" id="hv-join">
+      <div class="panel join">
+        <div class="qrbox" id="qr"><p class="noqr">QR을 만드는 중…</p></div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <h2>휴대폰 카메라로 QR을 비춰 주세요</h2>
+          <p class="mini">PC로 참여하시면 아래 주소를 입력해 주세요. 앞 활동과 같은 기기로 들어오면 고른 도움이 이어서 보여요.</p>
+          <span class="url" id="purl"></span>
+          <div><span class="mini">지금 투표한 선생님</span><div class="bignum" id="h-n">0</div></div>
+          <p class="mini" id="h-tools"></p>
+        </div>
+      </div>
+      <div class="panel ctrl" id="demo-tools" hidden><button class="hbtn" type="button" id="demo-fill">예시 응답 넣어 보기</button><button class="hbtn" type="button" id="demo-clear">이 기기 응답 지우기</button><span class="mini">미리보기 전용 · 실제 응답이 아닌 예시예요</span></div>
+    </section>
+
+    <section class="hv" id="hv-pick" hidden>
+      <h2>오늘 살펴볼 도구 3~4개</h2>
+      <p class="mini">이 학교 계정에서 실제로 쓸 수 있는 도구만 골라 주세요. 고르면 QR과 참여 주소에 바로 반영돼요. 이미 들어온 선생님은 새로고침하면 바뀐 카드가 보여요.</p>
+      <div class="lib" id="lib"></div>
+      <p class="mini" id="lib-hint"></p>
+    </section>
+
+    <section class="hv" id="hv-vote" hidden>
+      <h2>함께 체험할 도구 투표</h2>
+      <p class="mini">카드 순서대로예요. 득표와 함께, 어떤 이유로 골랐는지 같이 봐 주세요.</p>
+      <div class="hres" id="h-vote"></div>
+    </section>
+
+    <section class="hv" id="hv-try" hidden>
+      <h2 id="ht-title">함께 써보기</h2>
+      <div class="ctrl" id="ht-pick"></div>
+      <div class="bigm">
+        <div class="mission" id="ht-mission"></div>
+        <div class="panel" style="display:flex;flex-direction:column;gap:12px">
+          <span class="mini">공통 미션 · 10분 내외</span>
+          <div class="clock" id="ht-clock">10:00</div>
+          <div class="ctrl"><button class="hbtn pri" type="button" id="ht-start">시작</button><button class="hbtn" type="button" id="ht-reset">다시</button></div>
+          <p class="mini">득표가 같으면 요구와 남은 시간을 보고 골라 주세요. 참여자 화면에서도 같은 도구를 눌러 달라고 안내하면 돼요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="hv" id="hv-judge" hidden>
+      <h2>써 보고 판단하기</h2>
+      <p class="mini">‘거리가 있었어요’도 소중한 판단이에요. 그 이유를 묻는 데서 다음 컨설팅이 시작돼요.</p>
+      <div class="panel" style="display:flex;flex-direction:column;gap:12px" id="h-judge"></div>
+    </section>
+  </main>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="qr.js"></script>
+
+<script>
+{
+/* ===== 앞 활동(우리 교실의 한 장면)과 같은 내용 ===== */
+const SCENES=[
+ {id:1,ic:"💬",t:"설명했는데, 다시 질문!"},{id:2,ic:"🔗",t:"같은 링크, 다른 화면"},{id:3,ic:"✋",t:"오늘도 익숙한 목소리"},
+ {id:4,ic:"⏳",t:"끝낸 학생, 멈춘 학생"},{id:5,ic:"📝",t:"자료 하나 고치다 보니"},{id:6,ic:"🌱",t:"우리 반에서는 잘돼요"}
+];
+const HELPS={
+ 1:["활동 안내를 짧고 명확하게 다듬고 싶어요.","학생이 따라갈 단계별 안내를 만들고 싶어요.","학생이 스스로 확인할 체크리스트를 만들고 싶어요.","학생이 안내를 이해했는지 빠르게 확인하고 싶어요."],
+ 2:["학생이 들어오는 경로를 단순하게 만들고 싶어요.","자료와 링크를 한곳에 정리하고 싶어요.","계정이나 공유 권한 문제를 확인하고 싶어요.","학생이 혼자 따라갈 접속 안내를 만들고 싶어요."],
+ 3:["학생들이 답하기 쉬운 질문을 준비하고 싶어요.","말하지 않아도 각자의 생각을 남기게 하고 싶어요.","학생들의 답을 한눈에 살펴보고 싶어요.","학생 답변에 맞는 추가 질문이나 피드백을 준비하고 싶어요."],
+ 4:["같은 목표에 도달하도록 서로 다른 힌트를 준비하고 싶어요.","어려운 내용을 단계별로 설명하는 자료를 만들고 싶어요.","먼저 끝낸 학생이 더 생각해 볼 활동을 준비하고 싶어요.","학생들이 어느 부분에서 멈추는지 확인하고 싶어요."],
+ 5:["어휘와 문장 난이도를 학생 수준에 맞추고 싶어요.","이해를 돕는 예시나 질문을 추가하고 싶어요.","반복되는 자료 정리와 형식 수정을 줄이고 싶어요.","자료에서 부정확하거나 빠진 부분을 검토하고 싶어요."],
+ 6:["지금 방법을 다른 단원이나 학급에도 적용하고 싶어요.","같은 활동을 준비할 때 반복되는 일을 줄이고 싶어요.","동료와 나눌 수 있도록 방법과 자료를 정리하고 싶어요.","학생에게 어떤 도움이 되었는지 더 살펴보고 싶어요."]
+};
+const H_COMMON={cases:"어떤 도움을 받을 수 있는지 사례부터 보고 싶어요.",enough:"지금 방법으로 충분해요.",other:"다른 도움이 필요해요."};
+const LETTERS="abcde";
+const hLabel=(sc,k)=>H_COMMON[k]||(HELPS[sc]||[])[LETTERS.indexOf(k)]||"";
+
+/* ===== 도구 카드 (진행자가 차시마다 3~4개 고름) ===== */
+const LIB=[
+ {id:"jnegpt",n:"JNE GPT",b:"GPT",k:"교직원용 생성형 AI",helps:["수업 안내문·활동지 초안을 빠르게 만들기","같은 자료를 학생 수준에 맞게 쉽게, 또는 깊게 바꾸기"],
+  peek:"지금 쓰는 활동 안내 한 단락을 넣고 ‘학생이 따라 하기 쉬운 3단계로 바꿔 줘’라고 요청해 보세요.",where:"아이모두 → 도구모음 → JNE GPT",
+  mission:{task:"내 수업 자료 한 단락을 학생에게 맞게 다듬어 보기",steps:["아이모두 도구모음에서 JNE GPT 열기","학생 이름 같은 개인정보를 뺀 자료 한 단락 붙여 넣기","‘학생이 이해하기 쉬운 문장과 단계별 안내로 바꿔 줘’처럼 요청하기","결과를 읽고 고칠 점을 한 번 더 요청하기"],check:"그대로 쓸 수 있는 부분과 내가 고쳐야 할 부분을 나눠 보기"}},
+ {id:"padlet",n:"패들렛",b:"P",k:"생각·자료 모으기 보드",helps:["선생님들끼리 자료와 아이디어를 한 보드에 모으기","담벼락·그리드 등 보드 형식을 바꿔 가며 정리하기"],caution:"아이모두 패들렛은 학생 공유가 제한돼요(전남교육청 회원만 참여).",
+  peek:"새 보드를 하나 만들고 게시물 한 개를 올린 뒤, 보드 형식을 바꿔 보세요.",where:"아이모두 → 도구모음 → 패들렛",
+  mission:{task:"강사가 공유한 보드에 오늘의 장면을 모아 보기",steps:["강사가 안내한 보드 주소로 들어가기","내가 고른 장면과 해본 방법을 한 줄로 올리기","마음에 닿는 게시물 하나에 좋아요 남기기","학생 수업이라면 어떤 형식의 보드가 좋을지 떠올리기"],check:"학생과 쓸 때 공유가 막히는 점과 대안(퀴즈앤 BOARD 등) 확인하기"}},
+ {id:"quizn",n:"퀴즈앤",b:"Q",k:"참여형 퀴즈·보드",helps:["실시간 퀴즈로 이해했는지 바로 확인하기","BOARD에 학생 생각을 말없이 모아 함께 보기"],
+  peek:"퀴즈앤에서 SHOW 만들기와 BOARD 만들기 화면을 차례로 열어 보세요.",where:"아이모두 → 도구모음 → 퀴즈앤",
+  mission:{task:"학생 자리와 선생님 자리를 모두 경험해 보기",steps:["강사가 연 BOARD에 학생처럼 들어가 한 단어 남기기","화면에 모인 결과 함께 보기","내 계정에서 BOARD를 하나 만들어 내 수업 질문 한 개 넣기"],check:"학생 화면과 선생님 화면이 어떻게 다른지, 답을 어떻게 모아 보는지 확인하기"}},
+ {id:"canva",n:"캔바",b:"C",k:"디자인·공동 작업",helps:["활동 안내 카드·활동지·포트폴리오 만들기","공유 링크로 학생과 함께 편집하기"],
+  peek:"템플릿에서 ‘활동지’나 ‘안내’를 검색해 하나 열어 보세요.",where:"아이모두 → 도구모음 → 캔바",
+  mission:{task:"내 수업 활동 안내 카드 한 장 만들기",steps:["아이모두 도구모음에서 캔바 열기","템플릿 하나를 골라 활동 이름과 순서 3단계 넣기","공유에서 ‘보기 가능’과 ‘편집 가능’ 링크의 차이 확인하기"],check:"학생에게 보낼 링크 권한을 무엇으로 할지 정하기"}},
+ {id:"miri",n:"미리캔버스",b:"M",k:"디자인(교사용)",helps:["안내문·카드뉴스를 템플릿으로 빠르게 만들기","선생님끼리 템플릿 나누기"],caution:"학생과의 공동 작업은 되지 않아요.",
+  peek:"템플릿에서 ‘안내’나 ‘카드뉴스’를 검색해 하나 열어 보세요.",where:"아이모두 → 도구모음 → 미리캔버스",
+  mission:{task:"수업이나 학교 안내 카드 한 장 만들기",steps:["아이모두 도구모음에서 미리캔버스 열기","템플릿을 골라 제목과 안내 문장 바꾸기","이미지로 내려받거나 공유 링크 만들기"],check:"학생에게 보낼지, 선생님끼리 나눌지 용도 정하기"}},
+ {id:"tkbell",n:"띵커벨",b:"T",k:"퀴즈·토의",helps:["수업 시작과 마무리에 짧은 퀴즈로 확인하기","토의 활동으로 학생 의견 모으기"],
+  peek:"다른 선생님이 공유한 퀴즈 하나를 열어 학생 화면을 미리 보세요.",where:"아이모두 → 도구모음 → 띵커벨",
+  mission:{task:"수업 첫 5분용 확인 퀴즈 만들기",steps:["아이모두 도구모음에서 띵커벨 열기","문제 2~3개짜리 퀴즈 만들기","미리보기로 학생 화면 확인하기"],check:"학생이 들어오는 방법(코드·링크) 확인하기"}},
+ {id:"gemini",n:"Gemini",b:"Ge",k:"교육용 생성형 AI",helps:["수업 아이디어와 탐구 질문 구상하기","자료를 요약하고 정리하기"],caution:"교육용 Gemini의 학생 사용은 만 13세 이상이에요.",
+  peek:"다음 단원 주제를 넣고 ‘학생이 궁금해할 질문 5개’를 요청해 보세요.",where:"아이모두 → 도구모음 → Gemini",
+  mission:{task:"다음 수업의 탐구 질문 다듬기",steps:["아이모두 도구모음에서 Gemini 열기","단원 주제와 학생 수준을 알려 주고 질문 5개 요청하기","그중 하나를 쉬운 버전과 깊은 버전으로 바꿔 달라고 하기"],check:"내 수업에 바로 쓸 질문 하나 고르기"}},
+ {id:"notebook",n:"NotebookLM",b:"N",k:"자료 기반 AI",helps:["올린 자료만 근거로 요약·질문 만들기","교과서·학습지 핵심 정리하기"],
+  peek:"개인정보 없는 학습지 하나를 올리고 ‘핵심 3가지’를 물어보세요.",where:"아이모두 → 도구모음 → Notebook",
+  mission:{task:"내 자료로 확인 질문 만들기",steps:["아이모두 도구모음에서 Notebook 열기","개인정보 없는 수업 자료 파일 하나 올리기","‘이 자료로 학생 확인 질문 3개’를 요청하기"],check:"답의 근거가 자료 어디에 있는지 표시되는지 확인하기"}},
+ {id:"classroom",n:"구글 클래스룸",b:"CR",k:"과제 안내·제출",helps:["과제를 한곳에서 안내하고 걷기","비공개 댓글로 학생마다 피드백 주기"],
+  peek:"내 클래스룸에서 ‘과제 만들기’ 화면을 열어 보세요.",where:"아이모두 → 내 클래스 → 구글 클래스룸",
+  mission:{task:"과제 하나를 안내부터 피드백까지 따라가 보기",steps:["아이모두 클래스에서 구글 클래스룸 열기","과제 하나를 만들고 자료 링크 붙이기","제출된 과제에 비공개 댓글을 다는 위치 확인하기"],check:"학생이 과제를 어디서 보고 어떻게 내는지 확인하기"}},
+ {id:"works",n:"네이버 웍스",b:"W",k:"소통·자료 공유",helps:["반·모둠 메시지방으로 링크와 파일 보내기","선생님끼리 채팅·드라이브로 자료 나누기"],
+  peek:"웍스에서 메시지방 만들기 화면을 열어 보세요.",where:"아이모두 → 도구모음 → 네이버웍스",
+  mission:{task:"선생님 메시지방으로 자료 나눠 보기",steps:["아이모두 도구모음에서 네이버웍스 열기","강사가 만든 메시지방에 들어가기","오늘 만든 자료 링크 하나 올리기"],check:"학생 메시지방은 어떻게 만들고 누가 들어오는지 확인하기"}}
+];
+const DEFAULT_TOOLS=["jnegpt","padlet","quizn","canva"];
+const REASONS=[["r1","수업의 어려움을 줄이고 싶어요"],["r2","학생 입장에서 경험하고 싶어요"],["r3","혼자 시작하기 어려워요"],["r4","활용 가능성을 확인하고 싶어요"]];
+const VERDICTS=[["v1","바로 적용하고 싶어요"],["v2","조금 바꾸면 활용할 수 있겠어요"],["v3","사례를 더 보고 싶어요"],["v4","지금 필요한 도움과는 거리가 있었어요"]];
+
+/* ===== 도우미 ===== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const params=new URLSearchParams(location.search);
+const clean=s=>String(s||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,40);
+const SID=clean(params.get("s"))||"open";
+const IS_HOST=location.hash==="#host";
+let TOOLS=(params.get("t")||"").split(",").map(clean).filter(id=>LIB.some(t=>t.id===id));
+TOOLS=[...new Set(TOOLS)].slice(0,4);if(TOOLS.length<2)TOOLS=DEFAULT_TOOLS.slice();
+const toolOf=id=>LIB.find(t=>t.id===id);
+const sceneOf=id=>SCENES.find(s=>s.id===id);
+const label=(arr,k)=>(arr.find(x=>x[0]===k)||[,""])[1];
+
+/* ===== 저장소 ===== */
+let MODE="local",UID=null,FS=null,RESP=[],unsub=null;const listeners=[];
+const onData=fn=>listeners.push(fn);const emit=()=>listeners.forEach(f=>{try{f(RESP)}catch(e){console.error(e)}});
+const localKey=()=>"scene-demo:"+SID;
+function readLocal(){try{const a=JSON.parse(store.get(localKey())||"[]");return Array.isArray(a)?a:[]}catch(e){return []}}
+const writeLocal=a=>store.set(localKey(),JSON.stringify(a));
+function setConn(text,live){["conn","hconn"].forEach(id=>{const e=$(id);if(e){e.textContent=text;e.classList.toggle("live",!!live)}})}
+async function connect(){
+  const CFG=window.FIREBASE_CONFIG||{};
+  if(CFG.projectId&&window.firebase&&firebase.firestore){
+    try{
+      if(!firebase.apps.length)firebase.initializeApp(CFG);
+      const auth=firebase.auth();const cur=await new Promise(res=>{const u=auth.onAuthStateChanged(x=>{u();res(x)})});
+      UID=cur?cur.uid:(await auth.signInAnonymously()).user.uid;FS=firebase.firestore();MODE="live";
+      unsub=FS.collection("sessions").doc(SID).collection("responses").onSnapshot(s=>{RESP=s.docs.map(d=>Object.assign({id:d.id},d.data()));setConn("실시간 연결됨",true);emit()},e=>{console.error(e);setConn("연결이 잠시 끊겼어요",false)});
+      return;
+    }catch(e){console.error(e)}
+  }
+  MODE="local";UID=store.get("scene-uid")||("d"+Math.random().toString(36).slice(2,12));store.set("scene-uid",UID);
+  RESP=readLocal();setConn("미리보기 모드 · 이 기기에만 저장",false);emit();
+}
+addEventListener("storage",e=>{if(MODE==="local"&&e.key===localKey()){RESP=readLocal();emit()}});
+async function save(patch){
+  if(MODE==="live"){try{await FS.collection("sessions").doc(SID).collection("responses").doc(UID).set(Object.assign({},patch,{updatedAt:firebase.firestore.FieldValue.serverTimestamp()}),{merge:true})}catch(e){console.error(e);setConn("저장이 잠시 안 됐어요. 다시 눌러 주세요",false)}return}
+  const a=readLocal();const i=a.findIndex(r=>r.id===UID);const rec=Object.assign(i>=0?a[i]:{id:UID},patch,{updatedAt:Date.now()});if(i>=0)a[i]=rec;else a.push(rec);writeLocal(a);RESP=a;emit();
+}
+
+/* ===== 집계 ===== */
+function tally(list){
+  const t={n:0,j:0,tool:{},reason:{},verdict:{},vByTool:{}};
+  TOOLS.forEach(id=>{t.tool[id]=0;t.reason[id]={};t.vByTool[id]={}});
+  VERDICTS.forEach(v=>t.verdict[v[0]]=0);
+  list.forEach(r=>{if(r.tool&&t.tool.hasOwnProperty(r.tool)){t.n++;t.tool[r.tool]++;if(r.reason)t.reason[r.tool][r.reason]=(t.reason[r.tool][r.reason]||0)+1}
+    if(r.verdict&&t.verdict.hasOwnProperty(r.verdict)){t.j++;t.verdict[r.verdict]++;if(r.tool&&t.vByTool[r.tool])t.vByTool[r.tool][r.verdict]=(t.vByTool[r.tool][r.verdict]||0)+1}});
+  const max=Math.max(0,...Object.values(t.tool));t.top=max?TOOLS.filter(id=>t.tool[id]===max):[];
+  return t;
+}
+function resCards(t,mine,host){
+  return TOOLS.map(id=>{const tl=toolOf(id),n=t.tool[id];
+    const rs=REASONS.filter(r=>t.reason[id][r[0]]).map(r=>`<span class="chip">${esc(r[1])}<b>${t.reason[id][r[0]]}</b></span>`).join("");
+    return `<div class="rc${id===mine?" mine":""}${host&&t.top.includes(id)?" top":""}"><div class="hd"><span class="badge">${esc(tl.b)}</span><b>${esc(tl.n)}</b>${id===mine?'<span class="mine-tag">내 투표</span>':""}<em>${n}표</em></div><div class="chips">${rs||'<span class="empty">아직 고른 분이 없어요</span>'}</div></div>`}).join("");
+}
+function missionHTML(tl){
+  const m=tl.mission;
+  return `<div class="hd"><span class="badge">${esc(tl.b)}</span><b>${esc(tl.n)}</b></div><dl><div><dt>할 일</dt><dd>${esc(m.task)}</dd></div><div><dt>순서</dt><dd><ol>${m.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></dd></div><div><dt>확인할 결과</dt><dd>${esc(m.check)}</dd></div><div><dt>여는 곳</dt><dd>${esc(tl.where)}</dd></div></dl>`;
+}
+
+/* ===== 참여자 화면 ===== */
+const SC_ME=()=>{try{return JSON.parse(store.get("scene-me:"+SID)||"null")}catch(e){return null}};
+const ME_KEY="tools-me:"+SID;
+let ME={scene:0,help:"",helpOther:"",fromScene:false,marks:{},tool:"",reason:"",verdict:"",view:"need",voted:false,judged:false,tryTool:""};
+try{const m=JSON.parse(store.get(ME_KEY)||"null");if(m)ME=Object.assign(ME,m)}catch(e){}
+const sm=SC_ME();if(sm&&sm.scene&&sm.help){ME.scene=sm.scene;ME.help=sm.help;ME.helpOther=sm.helpOther||"";ME.fromScene=true}
+const saveMe=()=>store.set(ME_KEY,JSON.stringify(ME));
+const VIEWS=["need","browse","vote","try","judge"];
+function needText(){const s=sceneOf(ME.scene);if(!s||!ME.help)return null;const h=ME.help==="other"&&ME.helpOther?`${hLabel(ME.scene,"other")} (${ME.helpOther})`:hLabel(ME.scene,ME.help);return {s,h}}
+function go(v){
+  if(v!=="need"&&!needText())v="need";
+  if((v==="try"||v==="judge")&&!ME.voted)v="vote";
+  ME.view=v;saveMe();VIEWS.forEach(x=>$("v-"+x).hidden=x!==v);
+  const st=VIEWS.indexOf(v)+1;[...$("steps").children].forEach((e,i)=>{e.className=i+1===st?"on":(i+1<st?"done":"")});
+  render(v);scrollTo({top:0});
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
+function render(v){({need:renderNeed,browse:renderBrowse,vote:renderVote,try:renderTry,judge:renderJudge})[v]()}
+
+function renderNeed(){
+  const nt=needText();
+  $("need-box").innerHTML=nt?`<span class="lab">${ME.fromScene?"앞 활동에서 고른 장면과 도움":"내가 고른 장면과 도움"}</span><span class="sc">${nt.s.ic} ${esc(nt.s.t)}</span><b>${esc(nt.h)}</b>`:`<span class="lab">아직 고른 도움이 없어요</span><b>아래에서 골라 주세요</b>`;
+  const showPick=!ME.fromScene;$("need-pick").hidden=!showPick;
+  if(showPick){
+    $("np-scenes").innerHTML=SCENES.map(s=>`<button type="button" data-sc="${s.id}" aria-pressed="${s.id===ME.scene}"><span aria-hidden="true">${s.ic}</span>${esc(s.t)}</button>`).join("");
+    const keys=ME.scene?LETTERS.slice(0,4).split("").concat(["cases","enough"]):[];
+    $("np-helps").innerHTML=keys.map(k=>`<button type="button" class="opt" data-hk="${k}" role="radio" aria-checked="${ME.help===k}"><span class="mk" aria-hidden="true"></span><span>${esc(hLabel(ME.scene,k))}</span></button>`).join("");
+  }
+  $("need-ok").disabled=!nt;
+}
+$("np-scenes").addEventListener("click",e=>{const b=e.target.closest("[data-sc]");if(!b)return;const sc=+b.dataset.sc;if(sc!==ME.scene){ME.scene=sc;ME.help="";ME.helpOther=""}saveMe();renderNeed()});
+$("np-helps").addEventListener("click",e=>{const b=e.target.closest("[data-hk]");if(!b)return;ME.help=b.dataset.hk;saveMe();renderNeed()});
+$("need-ok").addEventListener("click",async()=>{if(!needText())return;if(!ME.fromScene)await save({scene:ME.scene,help:ME.help});go("browse")});
+
+function slim(){const nt=needText();$("need-slim").innerHTML=nt?`<span class="lab">내가 받고 싶은 도움</span><b>${esc(nt.h)}</b>`:""}
+function renderBrowse(){
+  slim();
+  $("tcards").innerHTML=TOOLS.map(id=>{const t=toolOf(id),mk=ME.marks[id]||"";
+    return `<article class="tc"><div class="hd"><span class="badge">${esc(t.b)}</span><div><b>${esc(t.n)}</b><small>${esc(t.k)}</small></div></div>
+    <span class="lab">도움받을 수 있는 일</span><ul>${t.helps.map(h=>`<li>${esc(h)}</li>`).join("")}</ul>
+    ${t.caution?`<p class="caution">${esc(t.caution)}</p>`:""}
+    <div class="peek"><b>2~3분 탐색 미션</b>${esc(t.peek)}</div>
+    <div class="foot"><span class="where">${esc(t.where)}</span><a class="lnk" href="https://ai.jne.kr" target="_blank" rel="noopener">아이모두 열기</a></div>
+    <div class="marks" role="group" aria-label="${esc(t.n)} 표시"><button type="button" data-mk="${id}:known" aria-pressed="${mk==="known"}">익숙해요</button><button type="button" data-mk="${id}:new" aria-pressed="${mk==="new"}">처음·궁금해요</button></div></article>`}).join("");
+}
+$("tcards").addEventListener("click",e=>{const b=e.target.closest("[data-mk]");if(!b)return;const [id,v]=b.dataset.mk.split(":");ME.marks[id]=ME.marks[id]===v?"":v;saveMe();renderBrowse()});
+
+function renderVote(){
+  $("vote-form").hidden=ME.voted;$("vote-res").hidden=!ME.voted;
+  if(!ME.voted){
+    $("vt-tools").innerHTML=TOOLS.map(id=>{const t=toolOf(id);return `<button type="button" data-vt="${id}" role="radio" aria-checked="${ME.tool===id}"><span class="badge">${esc(t.b)}</span><b>${esc(t.n)}</b></button>`}).join("");
+    $("vt-reasons").innerHTML=REASONS.map(([k,l])=>`<button type="button" class="opt" data-vr="${k}" role="radio" aria-checked="${ME.reason===k}"><span class="mk" aria-hidden="true"></span><span>${esc(l)}</span></button>`).join("");
+    $("vote-ok").disabled=!(ME.tool&&ME.reason);
+  }else{
+    const t=tally(RESP);$("vote-total").textContent=`지금까지 ${t.n}분이 투표했어요.`;$("vote-list").innerHTML=resCards(t,ME.tool,false);
+  }
+}
+$("vt-tools").addEventListener("click",e=>{const b=e.target.closest("[data-vt]");if(!b)return;ME.tool=b.dataset.vt;saveMe();renderVote()});
+$("vt-reasons").addEventListener("click",e=>{const b=e.target.closest("[data-vr]");if(!b)return;ME.reason=b.dataset.vr;saveMe();renderVote()});
+$("vote-ok").addEventListener("click",async()=>{if(!(ME.tool&&ME.reason))return;ME.voted=true;saveMe();renderVote();await save({tool:ME.tool,reason:ME.reason})});
+$("vote-edit").addEventListener("click",()=>{ME.voted=false;saveMe();renderVote()});
+
+function renderTry(){
+  const t=tally(RESP);const cands=t.top.length?t.top:TOOLS.slice();
+  if(!cands.includes(ME.tryTool))ME.tryTool=cands[0];
+  const tl=toolOf(ME.tryTool);
+  $("try-title").textContent=t.top.length===1?`가장 많이 고른 도구, ${tl.n}`:"함께 써 볼 도구";
+  $("try-why").textContent=t.top.length===1?`${t.tool[t.top[0]]}표를 받았어요. 10분 내외로 함께 써 봐요.`:"";
+  const tie=t.top.length!==1;$("try-tie").hidden=!tie;
+  if(tie)$("try-tie").innerHTML=`<p>${t.top.length?"득표가 같아요.":"아직 투표가 모이는 중이에요."} 강사 선생님이 여러분의 요구와 남은 시간을 보고 골라 드려요. 안내된 도구를 눌러 주세요.</p><div class="tbtns">${cands.map(id=>`<button type="button" data-tt="${id}" aria-pressed="${id===ME.tryTool}">${esc(toolOf(id).n)}</button>`).join("")}</div>`;
+  $("try-mission").innerHTML=missionHTML(tl);
+  $("try-done").checked=!!store.get("tools-done:"+SID);
+  saveMe();
+}
+$("try-tie").addEventListener("click",e=>{const b=e.target.closest("[data-tt]");if(!b)return;ME.tryTool=b.dataset.tt;saveMe();renderTry()});
+$("try-done").addEventListener("change",e=>store.set("tools-done:"+SID,e.target.checked?"1":null));
+
+function vBars(t,mine){const max=Math.max(1,...Object.values(t.verdict));return VERDICTS.map(([k,l])=>`<div class="qb${k===mine?" mine":""}"><span>${esc(l)}${k===mine?" · 내 선택":""}</span><em>${t.verdict[k]}명</em><span class="tr"><i style="width:${(t.verdict[k]/max*100).toFixed(1)}%"></i></span></div>`).join("")}
+function renderJudge(){
+  $("judge-form").hidden=ME.judged;$("judge-res").hidden=!ME.judged;
+  if(!ME.judged){
+    $("jd-opts").innerHTML=VERDICTS.map(([k,l])=>`<button type="button" class="opt" data-vd="${k}" role="radio" aria-checked="${ME.verdict===k}"><span class="mk" aria-hidden="true"></span><span>${esc(l)}</span></button>`).join("");
+    $("judge-ok").disabled=!ME.verdict;
+  }else{
+    const nt=needText(),tl=toolOf(ME.tryTool||ME.tool);const t=tally(RESP);
+    $("judge-chain").innerHTML=`<div><dt>내가 받고 싶은 도움</dt><dd>${nt?esc(nt.h):""}</dd></div><div><dt>함께 써 본 도구</dt><dd>${tl?esc(tl.n):""}${ME.tool&&ME.tool!==ME.tryTool?` <span class="sub">(내 투표: ${esc(toolOf(ME.tool).n)} · ${esc(label(REASONS,ME.reason))})</span>`:` <span class="sub">(${esc(label(REASONS,ME.reason))})</span>`}</dd></div><div><dt>직접 써 보니, 내 수업에서는</dt><dd>${esc(label(VERDICTS,ME.verdict))}</dd></div>`;
+    $("judge-total").textContent=`지금까지 ${t.j}분이 판단을 남겼어요.`;$("judge-list").innerHTML=vBars(t,ME.verdict);
+  }
+}
+$("jd-opts").addEventListener("click",e=>{const b=e.target.closest("[data-vd]");if(!b)return;ME.verdict=b.dataset.vd;saveMe();renderJudge()});
+$("judge-ok").addEventListener("click",async()=>{if(!ME.verdict)return;ME.judged=true;saveMe();renderJudge();await save({verdict:ME.verdict})});
+$("judge-edit").addEventListener("click",()=>{ME.judged=false;saveMe();renderJudge()});
+
+onData(()=>{if(IS_HOST)return;if(ME.view==="vote"&&ME.voted)renderVote();if(ME.view==="try")renderTry();if(ME.view==="judge"&&ME.judged)renderJudge()});
+
+/* ===== 진행자 화면 ===== */
+const partURL=()=>location.href.split(/[?#]/)[0]+"?s="+encodeURIComponent(SID)+"&t="+TOOLS.join(",");
+let hv="join",hostPick="";
+function showHv(v){hv=v;document.querySelectorAll("[data-hv]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.hv===v)));["join","pick","vote","try","judge"].forEach(x=>$("hv-"+x).hidden=x!==v);renderHost()}
+document.querySelectorAll("[data-hv]").forEach(b=>b.addEventListener("click",()=>showHv(b.dataset.hv)));
+function drawQR(){
+  const box=$("qr"),url=partURL();$("purl").textContent=url.replace(/^https?:\/\//,"");
+  if(typeof qrcode==="function"){try{const q=qrcode(0,"M");q.addData(url);q.make();const n=q.getModuleCount(),m=2;let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c+m} ${r+m}h1v1h-1z`;
+    box.innerHTML=`<svg viewBox="0 0 ${n+m*2} ${n+m*2}" shape-rendering="crispEdges" role="img" aria-label="참여 주소 QR 코드"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#0d1f17"/></svg>`;return}catch(e){console.error(e)}}
+  box.innerHTML='<p class="noqr">QR을 불러오지 못했어요.<br>오른쪽 주소를 안내해 주세요.</p>';
+}
+function renderHost(){
+  if(!IS_HOST)return;const t=tally(RESP);
+  $("h-sess").textContent="차시 코드: "+SID;$("h-n").textContent=t.n;
+  $("h-tools").textContent="오늘의 도구: "+TOOLS.map(id=>toolOf(id).n).join(" · ");
+  if(hv==="pick"){
+    $("lib").innerHTML=LIB.map(tl=>`<button type="button" data-lib="${tl.id}" aria-pressed="${TOOLS.includes(tl.id)}"><span class="badge">${esc(tl.b)}</span><span><b>${esc(tl.n)}</b><small>${esc(tl.k)}</small></span></button>`).join("");
+    $("lib-hint").textContent=`${TOOLS.length}개 골랐어요. 3~4개를 권해요.`;
+  }
+  if(hv==="vote")$("h-vote").innerHTML=resCards(t,"",true);
+  if(hv==="try"){
+    const cands=t.top.length?t.top:TOOLS;if(!cands.includes(hostPick))hostPick=cands[0];
+    $("ht-title").textContent=t.top.length===1?`가장 많이 고른 도구로 함께 써보기`:(t.top.length?"득표가 같아요 · 하나를 골라 주세요":"아직 투표 전이에요 · 하나를 골라 주세요");
+    $("ht-pick").innerHTML=(t.top.length===1?TOOLS:cands).map(id=>`<button type="button" class="hbtn${id===hostPick?" pri":""}" data-hp="${id}">${esc(toolOf(id).n)} · ${t.tool[id]}표</button>`).join("");
+    $("ht-mission").innerHTML=missionHTML(toolOf(hostPick));
+  }
+  if(hv==="judge"){
+    $("h-judge").innerHTML=`<p class="mini">${t.j}분이 판단을 남겼어요.</p>`+vBars(t,"")+
+      `<h3 style="margin-top:10px">도구별로 보기</h3>`+TOOLS.filter(id=>Object.keys(t.vByTool[id]).length).map(id=>`<div class="rc"><div class="hd"><span class="badge">${esc(toolOf(id).b)}</span><b>${esc(toolOf(id).n)}</b></div><div class="chips">${VERDICTS.filter(v=>t.vByTool[id][v[0]]).map(v=>`<span class="chip">${esc(v[1])}<b>${t.vByTool[id][v[0]]}</b></span>`).join("")}</div></div>`).join("");
+  }
+}
+$("lib").addEventListener("click",e=>{const b=e.target.closest("[data-lib]");if(!b)return;const id=b.dataset.lib;
+  let next=TOOLS.includes(id)?TOOLS.filter(x=>x!==id):TOOLS.concat(id);if(next.length>4){$("lib-hint").textContent="4개까지 고를 수 있어요. 하나를 먼저 빼 주세요.";return}
+  if(next.length<2){$("lib-hint").textContent="2개 이상 남겨 주세요.";return}
+  TOOLS=next;try{history.replaceState(null,"",location.pathname+"?s="+encodeURIComponent(SID)+"&t="+TOOLS.join(",")+location.hash)}catch(err){}
+  drawQR();renderHost()});
+$("ht-pick").addEventListener("click",e=>{const b=e.target.closest("[data-hp]");if(!b)return;hostPick=b.dataset.hp;renderHost()});
+/* 미션 타이머 */
+let T={left:600,run:false,last:0},tk=null;
+function tdraw(){const l=Math.round(T.left),a=Math.abs(l);$("ht-clock").textContent=(l<0?"+":"")+String(Math.floor(a/60)).padStart(2,"0")+":"+String(a%60).padStart(2,"0");$("ht-clock").classList.toggle("over",l<0);$("ht-start").textContent=T.run?"잠시 멈춤":"시작"}
+$("ht-start").addEventListener("click",()=>{T.run=!T.run;T.last=Date.now();clearInterval(tk);if(T.run)tk=setInterval(()=>{const n=Date.now();T.left-=(n-T.last)/1000;T.last=n;tdraw()},250);tdraw()});
+$("ht-reset").addEventListener("click",()=>{T={left:600,run:false,last:0};clearInterval(tk);tdraw()});
+/* 미리보기 전용 예시 응답 */
+$("demo-fill").addEventListener("click",()=>{const a=readLocal();const pick=x=>x[Math.floor(Math.random()*x.length)];
+  for(let i=0;i<7;i++)a.push({id:"tx"+Date.now()+i,tool:pick(TOOLS.concat(TOOLS[0])),reason:pick(REASONS)[0],verdict:pick(VERDICTS)[0],updatedAt:Date.now()});writeLocal(a);RESP=a;emit()});
+$("demo-clear").addEventListener("click",()=>{writeLocal([]);RESP=[];emit()});
+onData(()=>renderHost());
+
+/* ===== 시작 ===== */
+if(IS_HOST){document.body.classList.add("host");drawQR();tdraw();showHv("join")}
+else go(VIEWS.includes(ME.view)?ME.view:"need");
+connect().then(()=>{if(IS_HOST)$("demo-tools").hidden=MODE!=="local"});
+addEventListener("hashchange",()=>location.reload());
+}
+</script>
+</body>
+</html>

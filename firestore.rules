@@ -1,0 +1,62 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 관리자: 아래 이메일을 선생님의 구글 계정으로 바꿔서 Firebase 콘솔에 게시하세요.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == "ADMIN_EMAIL@example.com"
+        && request.auth.token.email_verified == true;
+    }
+
+    // 활동 응답 하나의 모양 검사
+    function okStr(d, k, n) { return !(k in d) || (d[k] is string && d[k].size() <= n); }
+    function okList(d) {
+      return !('methods' in d) || (
+        d.methods is list && d.methods.size() <= 2 &&
+        (d.methods.size() < 1 || (d.methods[0] is string && d.methods[0].size() <= 6)) &&
+        (d.methods.size() < 2 || (d.methods[1] is string && d.methods[1].size() <= 6))
+      );
+    }
+    function valid(d) {
+      return d.keys().hasOnly(['scene','methods','methodOther','help','helpOther','question','questionOther',
+                               'tool','reason','verdict','updatedAt'])
+        && (!('scene' in d) || (d.scene is number && d.scene >= 1 && d.scene <= 6))
+        && okList(d)
+        && okStr(d, 'methodOther', 80)
+        && okStr(d, 'help', 8)
+        && okStr(d, 'helpOther', 80)
+        && (!('question' in d) || (d.question is number && d.question >= 0 && d.question <= 7))
+        && okStr(d, 'questionOther', 80)
+        && okStr(d, 'tool', 12)
+        && okStr(d, 'reason', 4)
+        && okStr(d, 'verdict', 4)
+        && d.updatedAt == request.time;
+    }
+
+    // 활동 응답: 로그인(익명 포함)한 사람은 읽기, 자기 문서만 쓰기, 지우기는 콘솔에서만
+    match /sessions/{sid}/responses/{uid} {
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null && request.auth.uid == uid && valid(request.resource.data);
+      allow delete: if false;
+    }
+
+    // 학교별 설문 분석: 관리자만
+    match /admin/{doc} {
+      allow read, write: if isAdmin();
+    }
+
+    // 관리자 모드로 고친 글자: 누구나 읽기, 관리자만 쓰기
+    match /public/edits {
+      allow read: if true;
+      allow write: if isAdmin()
+        && request.resource.data.keys().hasOnly(['json','updatedAt'])
+        && request.resource.data.json is string && request.resource.data.json.size() < 200000;
+    }
+
+    // 그 밖은 모두 닫기
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

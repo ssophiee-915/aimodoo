@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>우리 교실의 한 장면</title>
+<meta name="claude:search" content="아이모두 컨설팅 첫 차시에 쓰는 아이스브레이킹 활동 페이지예요. 선생님이 휴대폰이나 PC로 들어와 교실 장면 카드를 고르고, 다른 선생님들의 선택을 본 뒤, 해 본 방법과 받고 싶은 도움, 오늘의 궁금증을 차례로 골라요. 진행자 화면에는 큰 QR, 단계 타이머, 장면·질문 집계가 있어요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap">
+<style>
+/* VOICE: 동료 교사에게 말을 건네는 따뜻한 말투, 한 화면에 한 가지 질문
+   IDEA: 교실 장면을 한 장씩 고르는 사진 카드 묶음
+   PICTURE: 여섯 장의 장면 카드가 첫 화면의 중심, 고른 뒤에는 같은 자리에 공감 점이 쌓임
+   COLOUR/TYPE: 숲초록 하나와 형광 노랑 강조, 둥근 고딕(Jua 제목·고운돋움 본문)
+   LAYOUT: 참여자는 휴대폰 한 손 기준 한 줄, 진행자는 프로젝터용 넓은 화면 */
+:root{
+  --bg:#F3F6F2;--surface:#FFFFFF;--ink:#16231D;--muted:#56675E;--line:#D6DFD8;
+  --accent:#1D6A50;--accent-2:#2C8C78;--accent-soft:#E2F0E9;--marker:#F1CF4B;--marker-ink:#3A2E00;--warm:#FBEFC2;
+  --g1:#CFEBDD;--g2:#FBEFC2;--g3:#D4E8F0;--shadow:0 10px 28px -14px rgba(22,52,40,.25);
+  --f-d:"Jua","Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-b:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1713;--surface:#18231D;--ink:#E7EFE9;--muted:#9DB0A5;--line:#2A3A31;--accent:#6FC7A2;--accent-2:#4FB3A0;--accent-soft:#1D3328;--marker:#E9C743;--marker-ink:#2A2100;--warm:#3A3216;--g1:#14382A;--g2:#3A3216;--g3:#123040;--shadow:0 12px 30px -14px rgba(0,0,0,.6);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1713;--surface:#18231D;--ink:#E7EFE9;--muted:#9DB0A5;--line:#2A3A31;--accent:#6FC7A2;--accent-2:#4FB3A0;--accent-soft:#1D3328;--marker:#E9C743;--marker-ink:#2A2100;--warm:#3A3216;--g1:#14382A;--g2:#3A3216;--g3:#123040;--shadow:0 12px 30px -14px rgba(0,0,0,.6);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(70vw 50vw at 0% 0%,var(--g1),transparent 70%),radial-gradient(60vw 40vw at 100% 10%,var(--g2),transparent 70%),radial-gradient(80vw 50vw at 50% 100%,var(--g3),transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font:16.5px/1.6 var(--f-b);overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:var(--f-d);font-weight:400;line-height:1.25;margin:0;text-wrap:balance;word-break:keep-all}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--marker);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+.bar .in{max-width:640px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.bar .name{font-family:var(--f-d);font-size:1.05rem;flex:1 0 auto;white-space:nowrap}
+.bar .conn{order:3;flex-basis:100%}
+.steps{display:flex;gap:6px}
+.steps i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-d);font-size:.85rem;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.steps i.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.steps i.done{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.conn{font-size:.75rem;color:var(--muted);display:flex;align-items:center;gap:5px;white-space:nowrap}
+.conn::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.conn.live::before{background:#2FA36B}
+main.p{max-width:640px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.screen{display:flex;flex-direction:column;gap:18px;animation:rise .25s ease-out}
+@keyframes rise{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+.kicker{font-size:.85rem;color:var(--accent);font-weight:700;letter-spacing:.02em}
+.screen h1{font-size:clamp(2rem,8vw,2.6rem)}
+.screen h2{font-size:clamp(1.5rem,6vw,1.9rem)}
+.lead{color:var(--ink);font-size:1.05rem}
+.sub{color:var(--muted);font-size:.95rem}
+.soft{background:color-mix(in srgb,var(--surface) 70%,transparent);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-family:var(--f-d);font-size:1.12rem;cursor:pointer;box-shadow:var(--shadow)}
+.btn:disabled{opacity:.42;cursor:default;box-shadow:none}
+.btn.ghost{background:var(--surface);color:var(--accent);border:1.5px solid var(--accent);box-shadow:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hero-pic{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 4px}
+.hero-pic span{aspect-ratio:1;border-radius:18px;display:grid;place-items:center;font-size:clamp(1.6rem,8vw,2.4rem);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.hero-pic span:nth-child(2n){transform:rotate(2deg)}.hero-pic span:nth-child(3n){transform:rotate(-2deg)}
+</style>
+
+<header class="bar" id="pbar">
+  <div class="in">
+    <span class="name">우리 교실의 한 장면</span>
+    <span class="conn" id="conn">연결 준비 중</span>
+    <div class="steps" id="steps" aria-label="진행 단계"><i>1</i><i>2</i><i>3</i><i>4</i></div>
+  </div>
+</header>
+
+<main class="p" id="pmain">
+  <section class="screen" id="v-start">
+    <div class="hero-pic" aria-hidden="true"><span>💬</span><span>🔗</span><span>✋</span><span>⏳</span><span>📝</span><span>🌱</span></div>
+    <h1>우리 교실의 한 장면</h1>
+    <p class="lead">최근 우리 교실과 닮은 장면을 골라 주세요.<br>그때 어떻게 해보셨는지 돌아보고,<br>오늘 어떤 도움을 받고 싶은지 찾아봅니다.</p>
+    <p class="soft sub">길게 쓰거나 발표하지 않아도 괜찮아요.<br>나에게 맞는 선택지를 고르며 참여해 주세요.<br>이름이나 교과는 묻지 않고, 고른 내용은 이름 없이 모여요.</p>
+    <button class="btn" type="button" data-go="s1">내 장면 고르기</button>
+  </section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:340px){.cards{grid-template-columns:1fr}}
+.card{position:relative;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:18px;padding:14px 13px 13px;display:flex;flex-direction:column;gap:6px;cursor:pointer;min-height:150px;box-shadow:var(--shadow);transition:transform .12s,border-color .12s}
+.card:hover{transform:translateY(-1px)}
+.card .ic{font-size:1.7rem;line-height:1}
+.card b{font-family:var(--f-d);font-weight:400;font-size:1.05rem;line-height:1.3;word-break:keep-all}
+.card span.d{font-size:.86rem;color:var(--muted);line-height:1.45;word-break:keep-all}
+.card[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.card[aria-pressed="true"]::after{content:"✓";position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-size:.8rem}
+.done-box{display:flex;flex-direction:column;gap:12px;background:var(--warm);border-radius:18px;padding:16px}
+.done-box p{font-family:var(--f-d);font-size:1.1rem}
+</style>
+  <section class="screen" id="v-s1" hidden>
+    <p class="kicker">① 내 장면 고르기</p>
+    <h2>우리 교실과 닮은 장면은?</h2>
+    <p class="lead">최근 수업을 떠올리며 가장 닮은 장면 한 장을 골라 주세요.<br>어려웠던 순간도, 잘 풀렸던 순간도 좋습니다.</p>
+    <div class="cards" id="s1-cards" role="group" aria-label="교실 장면 카드"></div>
+    <p class="sub">꼭 맞는 장면이 없다면, 오늘 살펴보고 싶은 장면을 골라도 좋아요.</p>
+    <button class="btn" type="button" id="s1-ok" disabled>이 장면으로 할게요</button>
+    <div class="done-box" id="s1-done" hidden>
+      <p>선택했어요. 다른 선생님들은 어떤 장면을 골랐을까요?</p>
+      <button class="btn" type="button" data-go="s2">우리의 선택 살펴보기</button>
+    </div>
+  </section>
+
+<style>
+.agg{cursor:default;min-height:170px}
+.agg:hover{transform:none}
+.agg.mine{border-color:var(--accent)}
+.agg .mine-tag{align-self:flex-start;font-size:.72rem;background:var(--accent);color:#fff;border-radius:999px;padding:1px 8px}
+.agg .cnt{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px;border-top:1px dashed var(--line)}
+.dots{display:flex;flex-wrap:wrap;gap:3px;max-width:70%}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--accent-2);opacity:.85}
+.dots.none i{background:var(--line)}
+.cnt em{font-style:normal;font-family:var(--f-d);color:var(--accent);font-size:1.05rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.think{border-left:4px solid var(--marker);background:color-mix(in srgb,var(--surface) 70%,transparent);padding:12px 14px;border-radius:0 14px 14px 0;font-family:var(--f-d);font-size:1.05rem}
+</style>
+  <section class="screen" id="v-s2" hidden>
+    <p class="kicker">② 우리의 선택 살펴보기</p>
+    <h2>우리에게 익숙한 장면들</h2>
+    <p class="lead">비슷한 장면을 떠올린 선생님들이 있네요.<br>다른 선택도 천천히 살펴보세요.</p>
+    <p class="sub" id="s2-total"></p>
+    <div class="cards" id="s2-cards" aria-live="polite"></div>
+    <p class="think">내가 고르지는 않았지만, 공감되는 장면도 있나요?</p>
+    <p class="sub">이제 내가 고른 장면으로 돌아가 볼까요?<br>그때 실제로 어떻게 해보셨는지 떠올려 주세요.</p>
+    <button class="btn" type="button" data-go="s3a">그때의 방법 돌아보기</button>
+  </section>
+
+<style>
+.mine-scene{display:flex;align-items:center;gap:10px;background:var(--accent-soft);color:var(--accent);border-radius:14px;padding:10px 14px;font-family:var(--f-d)}
+.mine-scene .ic{font-size:1.4rem}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%;min-height:52px;border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 14px;cursor:pointer;font-size:1rem;line-height:1.45}
+.opt .mk{flex:none;width:22px;height:22px;margin-top:1px;border:2px solid var(--line);border-radius:7px;display:grid;place-items:center;color:#fff;font-size:.75rem}
+.opt.radio .mk{border-radius:50%}
+.opt[aria-checked="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent-soft) 70%,var(--surface))}
+.opt[aria-checked="true"] .mk{background:var(--accent);border-color:var(--accent)}
+.opt[aria-checked="true"] .mk::after{content:"✓"}
+.opt:disabled{opacity:.45;cursor:default}
+.opt.common{border-style:dashed}
+.sep{font-size:.8rem;color:var(--muted);margin:6px 2px 0}
+.txt{width:100%;min-height:48px;font:16px var(--f-b);color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.txt:focus{border-color:var(--accent);outline:none}
+.hint{font-size:.85rem;color:var(--muted);min-height:1.3em}
+</style>
+  <section class="screen" id="v-s3a" hidden>
+    <p class="kicker">③ 그때의 방법과 받고 싶은 도움 찾기</p>
+    <div class="mine-scene" id="s3a-scene"></div>
+    <h2>그때, 실제로 어떻게 해보셨나요?</h2>
+    <p class="lead">평소에 하거나 최근 해본 방법을 최대 2개 골라 주세요.<br>좋아 보이는 방법보다 실제로 했던 방법을 선택해 주세요.</p>
+    <div class="opts" id="s3a-opts" role="group" aria-label="해 본 방법"></div>
+    <input class="txt" id="s3a-other" type="text" maxlength="80" placeholder="어떤 방법이었나요? 짧게 남겨도 좋고, 건너뛰어도 괜찮아요." hidden>
+    <p class="hint" id="s3a-hint" aria-live="polite"></p>
+    <button class="btn" type="button" id="s3a-ok" disabled>받고 싶은 도움 찾기</button>
+  </section>
+
+  <section class="screen" id="v-s3b" hidden>
+    <p class="kicker">③ 그때의 방법과 받고 싶은 도움 찾기</p>
+    <div class="mine-scene" id="s3b-scene"></div>
+    <h2>다음에는 어떤 도움을 받고 싶나요?</h2>
+    <p class="lead">지금까지의 방법을 떠올리며 골라 주세요.<br>AI나 디지털 도구가 도울 수 있다면, 가장 필요한 도움은 무엇인가요?</p>
+    <div class="opts" id="s3b-opts" role="radiogroup" aria-label="받고 싶은 도움"></div>
+    <input class="txt" id="s3b-other" type="text" maxlength="80" placeholder="어떤 도움이 필요하신가요? 한 줄로 남겨도 좋고, 건너뛰어도 괜찮아요." hidden>
+    <button class="btn" type="button" id="s3b-ok" disabled>내 선택 정리해 보기</button>
+  </section>
+
+<style>
+.sum{background:var(--surface);border:1.5px solid var(--accent);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.sum dl{margin:0;display:grid;gap:12px}
+.sum dt{font-size:.82rem;color:var(--accent);font-weight:700}
+.sum dd{margin:2px 0 0;font-size:1.02rem}
+</style>
+  <section class="screen" id="v-s3s" hidden>
+    <p class="kicker">③ 그때의 방법과 받고 싶은 도움 찾기</p>
+    <h2>나의 교실에서 출발하기</h2>
+    <div class="sum"><dl id="sum-dl"></dl></div>
+    <div class="row2">
+      <button class="btn ghost" type="button" id="edit-mine">내 선택 수정하기</button>
+      <button class="btn" type="button" data-go="s4">오늘의 질문 고르기</button>
+    </div>
+  </section>
+
+  <section class="screen" id="v-s4" hidden>
+    <p class="kicker">④ 오늘의 궁금증 고르기</p>
+    <h2>오늘, 무엇을 알아보고 싶나요?</h2>
+    <p class="lead">지금까지의 선택을 돌아보며 오늘 함께 살펴볼 질문 하나를 골라 주세요.<br>처음 고른 장면과 달라도 괜찮습니다.</p>
+    <div class="opts" id="s4-opts" role="radiogroup" aria-label="오늘의 궁금증"></div>
+    <input class="txt" id="s4-other" type="text" maxlength="80" placeholder="어떤 질문인가요? 짧게 남겨 주세요." hidden>
+    <button class="btn" type="button" id="s4-ok" disabled>오늘 이 질문을 가지고 참여할게요</button>
+  </section>
+
+<style>
+.conx{display:flex;flex-direction:column;gap:10px}
+.cx{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.cx head,.cx .hd{display:flex;align-items:center;gap:8px;font-family:var(--f-d);font-size:1.02rem}
+.cx .hd em{margin-left:auto;font-style:normal;color:var(--accent);font-variant-numeric:tabular-nums}
+.cx .lab{font-size:.75rem;color:var(--muted);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.84rem;background:var(--accent-soft);color:var(--ink);border-radius:999px;padding:3px 10px;line-height:1.4}
+.chip b{color:var(--accent);font-weight:700;margin-left:4px}
+.chip.help{background:color-mix(in srgb,var(--warm) 85%,var(--surface))}
+.cx .empty{font-size:.85rem;color:var(--muted)}
+.qbars{display:flex;flex-direction:column;gap:10px}
+.qb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:.98rem}
+.qb .tr{grid-column:1/-1;height:9px;background:var(--accent-soft);border-radius:6px;overflow:hidden}
+.qb .tr i{display:block;height:100%;background:var(--accent);border-radius:6px}
+.qb em{font-style:normal;color:var(--accent);font-family:var(--f-d);font-variant-numeric:tabular-nums}
+.qb.mine span{font-weight:700}
+.tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px}
+.tabs button{flex:1;border:0;background:transparent;border-radius:999px;min-height:42px;cursor:pointer;font-family:var(--f-d);color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--accent);color:#fff}
+.closing{font-family:var(--f-d);font-size:1.25rem;line-height:1.5;text-align:center;padding:18px 8px}
+</style>
+  <section class="screen" id="v-end" hidden>
+    <p class="kicker">함께 보기</p>
+    <h2>우리의 경험에서 시작하는 컨설팅</h2>
+    <div class="tabs" role="tablist"><button type="button" role="tab" data-et="exp" aria-selected="true">경험과 필요</button><button type="button" role="tab" data-et="q" aria-selected="false">오늘의 질문</button></div>
+    <div id="end-exp"><h3 style="margin-bottom:6px">우리 학교의 경험과 필요</h3><p class="sub" style="margin-bottom:10px">장면 → 실제로 해본 방법 → 받고 싶은 도움 순서로 이어 보았어요. 이름 없이 모인 응답이에요.</p><div class="conx" id="end-conx"></div></div>
+    <div id="end-q" hidden><h3 style="margin-bottom:6px">오늘 함께 살펴볼 질문</h3><p class="sub" style="margin-bottom:10px">마지막 단계에서 고른 질문이에요. 고른 순서가 아니라 질문 번호 순서로 보여요.</p><div class="qbars" id="end-q-list"></div></div>
+    <p class="closing">이미 해오던 방법에서 출발해,<br>우리 교실에 필요한 도움을 찾아봅니다.</p>
+    <button class="btn ghost" type="button" id="end-edit">내 선택 다시 보기</button>
+  </section>
+</main>
+
+<!-- ===== 진행자 화면 (#host) ===== -->
+<style>
+body.host .bar,body.host main.p{display:none}
+.hostwrap{display:none}
+body.host .hostwrap{display:block}
+.hbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
+.hbar .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.hbar h1{font-size:1.35rem}
+.hbar .who{font-size:.9rem;color:var(--muted)}
+.htabs{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px}
+.htabs button{border:0;background:transparent;border-radius:999px;padding:8px 14px;cursor:pointer;font-family:var(--f-d);color:var(--muted);min-height:40px}
+.htabs button[aria-selected="true"]{background:var(--accent);color:#fff}
+.hmain{max-width:1240px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right,0px)) 60px max(16px,env(safe-area-inset-left,0px))}
+.hv{display:flex;flex-direction:column;gap:22px}
+.hv h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+.panel{background:color-mix(in srgb,var(--surface) 88%,transparent);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.join{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:center}
+@media (max-width:760px){.join{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.qrbox{background:#fff;border-radius:22px;padding:18px;width:min(380px,80vw);aspect-ratio:1;display:grid;place-items:center;box-shadow:var(--shadow)}
+.qrbox svg{width:100%;height:100%;display:block}
+.qrbox .noqr{color:#333;font-size:.9rem;text-align:center}
+.url{font-family:var(--f-d);font-size:clamp(1.1rem,2.4vw,1.7rem);word-break:break-all;color:var(--accent);background:var(--accent-soft);border-radius:14px;padding:10px 14px;display:inline-block}
+.bignum{font-family:var(--f-d);font-size:clamp(3rem,8vw,5.5rem);line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.prog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.prog{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.prog div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.prog b{display:block;font-family:var(--f-d);font-size:1.6rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.prog span{font-size:.85rem;color:var(--muted)}
+.mini{font-size:.9rem;color:var(--muted)}
+.hbtn{font:inherit;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;cursor:pointer;min-height:42px}
+.hbtn.pri{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border-color:transparent}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sess{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sess input{font:16px var(--f-b);color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;min-height:42px;width:16em;max-width:100%}
+</style>
+
+<div class="hostwrap" id="hostview">
+  <header class="hbar"><div class="in">
+    <div><h1>우리 교실의 한 장면 · 진행자</h1><span class="who" id="h-sess"></span></div>
+    <span class="conn" id="hconn">연결 준비 중</span>
+    <nav class="htabs" role="tablist" aria-label="진행자 화면">
+      <button type="button" role="tab" data-hv="join" aria-selected="true">입장</button>
+      <button type="button" role="tab" data-hv="time" aria-selected="false">단계·타이머</button>
+      <button type="button" role="tab" data-hv="scene" aria-selected="false">장면</button>
+      <button type="button" role="tab" data-hv="ques" aria-selected="false">질문</button>
+      <button type="button" role="tab" data-hv="wrap" aria-selected="false">정리</button>
+    </nav>
+  </div></header>
+  <main class="hmain">
+    <section class="hv" id="hv-join">
+      <div class="panel join">
+        <div class="qrbox" id="qr"><p class="noqr">QR을 만드는 중…</p></div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <h2>휴대폰 카메라로 QR을 비춰 주세요</h2>
+          <p class="mini">PC로 참여하시면 아래 주소를 입력해 주세요.</p>
+          <span class="url" id="purl"></span>
+          <div><span class="mini">지금 들어온 선생님</span><div class="bignum" id="h-n">0</div></div>
+          <p class="mini">이름이나 교과는 묻지 않아요. 고른 내용은 이름 없이 모여요.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-bottom:10px">차시 설정</h3>
+        <div class="sess"><label for="sess-in" class="mini">차시 코드</label><input id="sess-in" type="text" maxlength="40" placeholder="예: jayeon-1209"><button class="hbtn pri" type="button" id="sess-go">이 코드로 시작</button><button class="hbtn" type="button" id="sess-copy">참여 주소 복사</button></div>
+        <p class="mini" style="margin-top:8px">학교·날짜마다 코드를 바꾸면 응답이 섞이지 않아요. 진행자 화면 주소는 참여 주소 끝에 #host를 붙이면 돼요.</p>
+        <div id="demo-tools" hidden style="margin-top:12px" class="ctrl"><button class="hbtn" type="button" id="demo-fill">예시 응답 넣어 보기</button><button class="hbtn" type="button" id="demo-clear">이 기기 응답 지우기</button><span class="mini">미리보기 전용 · 실제 응답이 아닌 예시예요</span></div>
+      </div>
+    </section>
+
+<style>
+.tl{display:flex;flex-direction:column;gap:8px}
+.tl button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:16px;padding:14px 16px;cursor:pointer}
+.tl button .n{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-family:var(--f-d)}
+.tl button b{font-family:var(--f-d);font-weight:400;font-size:1.2rem}
+.tl button small{display:block;color:var(--muted);font-size:.85rem}
+.tl button span.m{font-family:var(--f-d);color:var(--muted);white-space:nowrap}
+.tl button[aria-current="step"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent-soft) 60%,var(--surface))}
+.tl button[aria-current="step"] .n{background:var(--accent);color:#fff}
+.timer{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:820px){.timer{grid-template-columns:1fr}}
+.clock{font-family:var(--f-d);font-size:clamp(4rem,12vw,8rem);line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.clock.over{color:#C0563B}
+</style>
+    <section class="hv" id="hv-time" hidden>
+      <div class="timer">
+        <div class="panel" style="display:flex;flex-direction:column;gap:14px">
+          <span class="mini">지금 단계</span>
+          <h2 id="t-name"></h2>
+          <p class="mini" id="t-say"></p>
+          <div class="clock" id="t-clock">00:00</div>
+          <div class="ctrl"><button class="hbtn pri" type="button" id="t-start">시작</button><button class="hbtn" type="button" id="t-next">다음 단계</button><button class="hbtn" type="button" id="t-reset">처음부터</button></div>
+          <div class="prog" id="h-prog"></div>
+        </div>
+        <div class="panel"><h3 style="margin-bottom:12px">활동 순서 <span class="mini">· 약 11분</span></h3><div class="tl" id="t-list"></div></div>
+      </div>
+    </section>
+
+<style>
+.hgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:980px){.hgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.hgrid{grid-template-columns:1fr}}
+.hgrid .cx{padding:16px}
+.hgrid .cx .hd{font-size:1.15rem}
+.hgrid .cx .hd .ic{font-size:1.5rem}
+.hgrid .cx .hd em{font-size:1.4rem}
+.qrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+.qrow .star{border:1.5px solid var(--line);background:transparent;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:1.2rem;color:var(--muted)}
+.qrow.hl{border-color:var(--marker);background:color-mix(in srgb,var(--warm) 70%,var(--surface))}
+.qrow.hl .star{background:var(--marker);border-color:var(--marker);color:var(--marker-ink)}
+.qrow p{font-size:1.15rem}
+.qrow em{font-style:normal;font-family:var(--f-d);font-size:1.5rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.qrow .tr{grid-column:2/-1;height:8px;background:var(--accent-soft);border-radius:6px;overflow:hidden}
+.qrow .tr i{display:block;height:100%;background:var(--accent)}
+.notes{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.notes li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.98rem;overflow-wrap:anywhere}
+.focusq{display:grid;gap:12px}
+.focusq div{background:color-mix(in srgb,var(--warm) 75%,var(--surface));border-radius:18px;padding:18px 20px;font-family:var(--f-d);font-size:clamp(1.3rem,2.6vw,1.8rem);line-height:1.4}
+.focusq div small{display:block;font-family:var(--f-b);font-size:.9rem;color:var(--muted)}
+.say{border-left:4px solid var(--accent);padding:10px 14px;background:color-mix(in srgb,var(--accent-soft) 60%,transparent);border-radius:0 12px 12px 0}
+</style>
+    <section class="hv" id="hv-scene" hidden>
+      <h2>우리 학교의 경험과 필요</h2>
+      <p class="mini">카드 원래 순서 그대로예요. 장면마다 실제로 해본 방법과 받고 싶은 도움을 이어서 보여 줘요. 몇 분의 응답으로 학교 전체를 단정하지 않아요.</p>
+      <div class="hgrid" id="h-conx"></div>
+    </section>
+
+    <section class="hv" id="hv-ques" hidden>
+      <h2>오늘 함께 살펴볼 질문</h2>
+      <p class="mini">오늘 컨설팅과 연결할 질문을 ★로 두 개까지 골라 주세요. 질문 번호 순서로 보여요.</p>
+      <div style="display:flex;flex-direction:column;gap:10px" id="h-qs"></div>
+    </section>
+
+    <section class="hv" id="hv-wrap" hidden>
+      <h2>우리의 경험에서 시작하는 컨설팅</h2>
+      <div class="panel"><h3 style="margin-bottom:12px">오늘 함께 살펴볼 질문</h3><div class="focusq" id="w-focus"></div></div>
+      <div class="panel"><h3 style="margin-bottom:12px">질의응답에서 참고할 질문</h3><ul class="notes" id="w-rest"></ul></div>
+      <div class="panel"><h3 style="margin-bottom:12px">선생님들이 직접 남긴 말</h3><p class="mini" style="margin-bottom:10px">선택 사항으로 남긴 짧은 글이에요. 화면에 띄우기 전에 한번 살펴봐 주세요.</p><ul class="notes" id="w-notes"></ul></div>
+      <div class="panel" style="display:flex;flex-direction:column;gap:12px">
+        <p class="closing" style="text-align:left;padding:0">이미 해오던 방법에서 출발해,<br>우리 교실에 필요한 도움을 찾아봅니다.</p>
+        <p class="say mini"><b>연결 멘트 예시</b><br>“이미 학생들에게 먼저 생각을 써 보게 하는 방법을 사용하고 계시네요. 오늘은 그 답을 모아 보고, 다음 질문으로 연결하는 과정을 함께 살펴보겠습니다.”</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Firebase (GitHub Pages에서 실시간 저장에 사용) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<!-- QR 코드: qrcode-generator 1.4.4 (MIT, Kazuhiko Arase), 인터넷 없이도 그려지도록 페이지에 넣었어요 -->
+<script>var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,(function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1}))},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(t,r){var e=n("友");if(2!=e.length||38726!=(e[0]<<8|e[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}((function(){return qrcode}));</script>
+
+<script src="config.js"></script>
+
+<script>
+{
+/* ===== 내용 ===== */
+const SCENES=[
+ {id:1,ic:"💬",t:"설명했는데, 다시 질문!",d:"“선생님, 뭐 하는 거예요?”라는 말을 자주 들어요."},
+ {id:2,ic:"🔗",t:"같은 링크, 다른 화면",d:"자료에 들어오는 데 생각보다 시간이 걸려요."},
+ {id:3,ic:"✋",t:"오늘도 익숙한 목소리",d:"조용한 학생의 생각도 알고 싶어요."},
+ {id:4,ic:"⏳",t:"끝낸 학생, 멈춘 학생",d:"학생마다 속도와 필요한 도움이 달라요."},
+ {id:5,ic:"📝",t:"자료 하나 고치다 보니",d:"우리 학생에게 맞추는 데 시간이 많이 들어요."},
+ {id:6,ic:"🌱",t:"우리 반에서는 잘돼요",d:"수업 준비나 학생 참여에서 잘 활용하는 방법이 있어요."}
+];
+const METHODS={
+ 1:["전체 학생에게 다시 설명했어요.","질문하는 학생에게 개별적으로 설명했어요.","칠판이나 화면에 활동 순서를 적었어요.","완성된 예시나 시범을 보여줬어요.","활동 안내를 다시 볼 수 있도록 공유했어요."],
+ 2:["링크를 다시 보내줬어요.","QR 코드를 보여줬어요.","학생 화면을 직접 보며 도왔어요.","로그인 계정이나 접근 권한을 확인했어요.","자료와 링크를 한곳에 모아두었어요."],
+ 3:["조금 더 기다린 뒤 다시 질문했어요.","학생을 지목해서 답하게 했어요.","먼저 생각을 쓰고 나서 말하게 했어요.","학생끼리 먼저 이야기한 뒤 답하게 했어요.","온라인 게시판이나 설문으로 답을 받았어요."],
+ 4:["어려워하는 학생에게 개별적으로 설명했어요.","먼저 끝낸 학생에게 추가 활동을 줬어요.","친구에게 도움을 받을 수 있도록 했어요.","활동 분량이나 시간을 조정했어요.","예시나 힌트를 추가로 제공했어요."],
+ 5:["자료의 표현이나 내용을 직접 다시 썼어요.","여러 자료에서 필요한 부분을 골라 합쳤어요.","동료 교사의 자료를 참고하거나 함께 준비했어요.","이전에 만든 자료를 수정해서 사용했어요.","AI로 초안을 만들거나 수정을 요청했어요."],
+ 6:["활동 순서와 안내 방식을 일정하게 유지했어요.","자료와 링크를 한곳에 모아두었어요.","학생이 먼저 생각을 쓰도록 했어요.","학생에게 역할이나 선택권을 줬어요.","AI나 디지털 도구를 활용했어요."]
+};
+const M_COMMON={none:"아직 이 장면에서 별도의 방법을 시도하지 않았어요.",other:"여기에 없는 방법을 사용했어요."};
+const HELPS={
+ 1:["활동 안내를 짧고 명확하게 다듬고 싶어요.","학생이 따라갈 단계별 안내를 만들고 싶어요.","학생이 스스로 확인할 체크리스트를 만들고 싶어요.","학생이 안내를 이해했는지 빠르게 확인하고 싶어요."],
+ 2:["학생이 들어오는 경로를 단순하게 만들고 싶어요.","자료와 링크를 한곳에 정리하고 싶어요.","계정이나 공유 권한 문제를 확인하고 싶어요.","학생이 혼자 따라갈 접속 안내를 만들고 싶어요."],
+ 3:["학생들이 답하기 쉬운 질문을 준비하고 싶어요.","말하지 않아도 각자의 생각을 남기게 하고 싶어요.","학생들의 답을 한눈에 살펴보고 싶어요.","학생 답변에 맞는 추가 질문이나 피드백을 준비하고 싶어요."],
+ 4:["같은 목표에 도달하도록 서로 다른 힌트를 준비하고 싶어요.","어려운 내용을 단계별로 설명하는 자료를 만들고 싶어요.","먼저 끝낸 학생이 더 생각해 볼 활동을 준비하고 싶어요.","학생들이 어느 부분에서 멈추는지 확인하고 싶어요."],
+ 5:["어휘와 문장 난이도를 학생 수준에 맞추고 싶어요.","이해를 돕는 예시나 질문을 추가하고 싶어요.","반복되는 자료 정리와 형식 수정을 줄이고 싶어요.","자료에서 부정확하거나 빠진 부분을 검토하고 싶어요."],
+ 6:["지금 방법을 다른 단원이나 학급에도 적용하고 싶어요.","같은 활동을 준비할 때 반복되는 일을 줄이고 싶어요.","동료와 나눌 수 있도록 방법과 자료를 정리하고 싶어요.","학생에게 어떤 도움이 되었는지 더 살펴보고 싶어요."]
+};
+const H_COMMON={cases:"어떤 도움을 받을 수 있는지 사례부터 보고 싶어요.",enough:"지금 방법으로 충분해요.",other:"다른 도움이 필요해요."};
+const QUESTIONS=["학생이 안내를 보고 스스로 시작하게 하려면?","자료를 찾아 들어오는 과정을 줄이려면?","조용한 학생의 생각도 확인하려면?","학생마다 필요한 도움을 다르게 주려면?","수업 자료를 준비하고 고치는 시간을 줄이려면?","잘되는 방법을 다른 활동에도 적용하려면?","지금의 방법에 AI나 디지털 도구를 더하는 것이 도움이 될지 어떻게 판단할까?"];
+const Q_OTHER="다른 질문이 있어요.";
+const LETTERS="abcde";
+const TIMELINE=[
+ {n:"시작 화면",m:1,say:"QR로 들어와 첫 화면을 읽어 주세요. 길게 쓰거나 발표하지 않아도 괜찮아요."},
+ {n:"① 내 장면 고르기",m:2,say:"최근 수업과 가장 닮은 장면 한 장을 골라 주세요. 잘 풀렸던 장면도 좋아요."},
+ {n:"② 우리의 선택 살펴보기",m:2,say:"다른 선생님들의 선택을 천천히 살펴보세요. 내가 고르지 않았지만 공감되는 장면도 있나요?"},
+ {n:"③ 방법과 받고 싶은 도움 찾기",m:4,say:"실제로 해본 방법을 먼저 고르고, 그다음 받고 싶은 도움을 골라 주세요."},
+ {n:"④ 오늘의 궁금증 고르기",m:2,say:"오늘 함께 살펴볼 질문 하나를 골라 주세요. 처음 고른 장면과 달라도 괜찮아요."}
+];
+
+/* ===== 도우미 ===== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const params=new URLSearchParams(location.search);
+const clean=s=>String(s||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,40);
+let SID=clean(params.get("s"))||"open";
+const IS_HOST=location.hash==="#host";
+const sceneOf=id=>SCENES.find(s=>s.id===id);
+const mLabel=(sc,k)=>M_COMMON[k]||(METHODS[sc]||[])[LETTERS.indexOf(k)]||"";
+const hLabel=(sc,k)=>H_COMMON[k]||(HELPS[sc]||[])[LETTERS.indexOf(k)]||"";
+
+/* ===== 저장소: Firebase 또는 미리보기(이 기기) ===== */
+let MODE="local",UID=null,FS=null,RESP=[],unsub=null;
+const listeners=[];
+function onData(fn){listeners.push(fn)}
+function emit(){listeners.forEach(f=>{try{f(RESP)}catch(e){console.error(e)}})}
+function localKey(){return "scene-demo:"+SID}
+function readLocal(){try{const a=JSON.parse(store.get(localKey())||"[]");return Array.isArray(a)?a:[]}catch(e){return []}}
+function writeLocal(a){store.set(localKey(),JSON.stringify(a))}
+function setConn(text,live){["conn","hconn"].forEach(id=>{const e=$(id);if(e){e.textContent=text;e.classList.toggle("live",!!live)}})}
+async function connect(){
+  if(unsub){try{unsub()}catch(e){}unsub=null}
+  const CFG=window.FIREBASE_CONFIG||{};const ok=CFG.projectId&&window.firebase&&firebase.firestore;
+  if(ok){
+    try{
+      if(!firebase.apps.length)firebase.initializeApp(CFG);
+      const auth=firebase.auth();
+      const cur=await new Promise(res=>{const u=auth.onAuthStateChanged(x=>{u();res(x)})});
+      UID=cur?cur.uid:(await auth.signInAnonymously()).user.uid;FS=firebase.firestore();MODE="live";
+      const col=FS.collection("sessions").doc(SID).collection("responses");
+      unsub=col.onSnapshot(snap=>{RESP=snap.docs.map(d=>Object.assign({id:d.id},d.data()));setConn("실시간 연결됨",true);emit()},err=>{console.error(err);setConn("연결이 잠시 끊겼어요",false)});
+      return;
+    }catch(e){console.error(e);MODE="local"}
+  }
+  MODE="local";
+  UID=store.get("scene-uid")||("d"+Math.random().toString(36).slice(2,12));store.set("scene-uid",UID);
+  RESP=readLocal();setConn("미리보기 모드 · 이 기기에만 저장",false);emit();
+}
+addEventListener("storage",e=>{if(MODE==="local"&&e.key===localKey()){RESP=readLocal();emit()}});
+async function save(patch){
+  const data=Object.assign({},patch);
+  if(MODE==="live"){
+    try{await FS.collection("sessions").doc(SID).collection("responses").doc(UID).set(Object.assign(data,{updatedAt:firebase.firestore.FieldValue.serverTimestamp()}),{merge:true})}
+    catch(e){console.error(e);setConn("저장이 잠시 안 됐어요. 다시 눌러 주세요",false)}
+    return;
+  }
+  const a=readLocal();const i=a.findIndex(r=>r.id===UID);const rec=Object.assign(i>=0?a[i]:{id:UID},data,{updatedAt:Date.now()});
+  if(i>=0)a[i]=rec;else a.push(rec);writeLocal(a);RESP=a;emit();
+}
+
+/* ===== 집계 ===== */
+function tally(list){
+  const t={n:list.length,scene:{},m:{},h:{},q:{},step:{s:0,m:0,h:0,q:0}};
+  SCENES.forEach(s=>{t.scene[s.id]=0;t.m[s.id]={};t.h[s.id]={}});
+  for(let i=0;i<=QUESTIONS.length;i++)t.q[i]=0;
+  list.forEach(r=>{
+    const sc=+r.scene;if(!t.scene.hasOwnProperty(sc))return;
+    t.scene[sc]++;t.step.s++;
+    if(Array.isArray(r.methods)&&r.methods.length){t.step.m++;r.methods.forEach(k=>{t.m[sc][k]=(t.m[sc][k]||0)+1})}
+    if(r.help){t.step.h++;t.h[sc][r.help]=(t.h[sc][r.help]||0)+1}
+    if(r.question!==undefined&&r.question!==null&&r.question!==""){const q=+r.question;if(t.q.hasOwnProperty(q)){t.q[q]++;t.step.q++}}
+  });
+  return t;
+}
+function mKeys(sc){return LETTERS.slice(0,(METHODS[sc]||[]).length).split("").concat(["none","other"])}
+function hKeys(sc){return LETTERS.slice(0,(HELPS[sc]||[]).length).split("").concat(["cases","enough","other"])}
+function conxCard(sc,t,big){
+  const s=sceneOf(sc),n=t.scene[sc];
+  const mc=mKeys(sc).filter(k=>t.m[sc][k]).map(k=>`<span class="chip">${esc(mLabel(sc,k))}<b>${t.m[sc][k]}</b></span>`).join("");
+  const hc=hKeys(sc).filter(k=>t.h[sc][k]).map(k=>`<span class="chip help">${esc(hLabel(sc,k))}<b>${t.h[sc][k]}</b></span>`).join("");
+  return `<div class="cx"><div class="hd"><span class="ic">${s.ic}</span><span>${esc(s.t)}</span><em>${n}명</em></div>`+
+   (n?`<span class="lab">실제로 해본 방법</span><div class="chips">${mc||'<span class="empty">아직 고르는 중이에요</span>'}</div><span class="lab">받고 싶은 도움</span><div class="chips">${hc||'<span class="empty">아직 고르는 중이에요</span>'}</div>`:`<span class="empty">이 장면을 고른 분은 아직 없어요. 함께 살펴볼 수 있어요.</span>`)+`</div>`;
+}
+
+/* ===== 참여자 화면 ===== */
+const ME_KEY=()=>"scene-me:"+SID;
+let ME={scene:0,methods:[],methodOther:"",help:"",helpOther:"",question:null,questionOther:"",view:"start",s1done:false};
+try{const m=JSON.parse(store.get(ME_KEY())||"null");if(m)ME=Object.assign(ME,m)}catch(e){}
+const saveMe=()=>store.set(ME_KEY(),JSON.stringify(ME));
+let pickScene=ME.scene||0;
+const VIEWS=["start","s1","s2","s3a","s3b","s3s","s4","end"];
+const STEP_OF={start:0,s1:1,s2:2,s3a:3,s3b:3,s3s:3,s4:4,end:5};
+
+function go(v){
+  if(v==="s2"&&!ME.scene)v="s1";
+  if((v==="s3a"||v==="s3b"||v==="s3s")&&!ME.scene)v="s1";
+  if(v==="s3b"&&!ME.methods.length)v="s3a";
+  if(v==="s3s"&&!ME.help)v="s3b";
+  if(v==="end"&&(ME.question===null))v="s4";
+  ME.view=v;saveMe();
+  VIEWS.forEach(x=>$("v-"+x).hidden=x!==v);
+  const st=STEP_OF[v];
+  [...$("steps").children].forEach((e,i)=>{e.className=i+1===st?"on":(i+1<st?"done":"")});
+  render(v);scrollTo({top:0});
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
+
+function render(v){
+  if(v==="s1")renderS1();
+  if(v==="s2")renderS2();
+  if(v==="s3a")renderS3a();
+  if(v==="s3b")renderS3b();
+  if(v==="s3s")renderSum();
+  if(v==="s4")renderS4();
+  if(v==="end")renderEnd();
+}
+function sceneBadge(el){const s=sceneOf(ME.scene);el.innerHTML=s?`<span class="ic">${s.ic}</span><span>내가 고른 장면 · ${esc(s.t)}</span>`:""}
+
+function renderS1(){
+  $("s1-cards").innerHTML=SCENES.map(s=>`<button type="button" class="card" data-sc="${s.id}" aria-pressed="${s.id===pickScene}"><span class="ic" aria-hidden="true">${s.ic}</span><b>${esc(s.t)}</b><span class="d">${esc(s.d)}</span></button>`).join("");
+  const done=ME.s1done&&ME.scene===pickScene;
+  $("s1-ok").hidden=done;$("s1-ok").disabled=!pickScene;$("s1-done").hidden=!done;
+}
+$("s1-cards").addEventListener("click",e=>{const c=e.target.closest("[data-sc]");if(!c)return;pickScene=+c.dataset.sc;renderS1()});
+$("s1-ok").addEventListener("click",async()=>{
+  if(!pickScene)return;
+  if(ME.scene!==pickScene){ME.methods=[];ME.methodOther="";ME.help="";ME.helpOther=""}
+  ME.scene=pickScene;ME.s1done=true;saveMe();renderS1();
+  await save({scene:ME.scene,methods:ME.methods,methodOther:ME.methodOther,help:ME.help,helpOther:ME.helpOther});
+});
+
+function renderS2(){
+  const t=tally(RESP);
+  $("s2-total").textContent=`지금까지 ${t.step.s}분이 장면을 골랐어요.`;
+  $("s2-cards").innerHTML=SCENES.map(s=>{const n=t.scene[s.id],mine=s.id===ME.scene;const dots=n?Array.from({length:Math.min(n,14)},()=>"<i></i>").join("")+(n>14?"…":""):"<i></i>";
+    return `<div class="card agg${mine?" mine":""}">${mine?'<span class="mine-tag">내가 고른 장면</span>':""}<span class="ic" aria-hidden="true">${s.ic}</span><b>${esc(s.t)}</b><span class="d">${esc(s.d)}</span><div class="cnt"><span class="dots${n?"":" none"}" aria-hidden="true">${dots}</span><em>${n?`공감 ${n}`:"0"}</em></div></div>`}).join("");
+}
+
+function renderS3a(){
+  sceneBadge($("s3a-scene"));
+  const sc=ME.scene,keys=mKeys(sc),sel=ME.methods,full=sel.length>=2&&!sel.includes("none");
+  $("s3a-opts").innerHTML=keys.map(k=>{const on=sel.includes(k),common=k==="none"||k==="other";
+    const dis=!on&&((sel.includes("none")&&k!=="none")||(full&&k!=="none"));
+    return (k==="none"?'<p class="sep">또는</p>':"")+`<button type="button" class="opt${common?" common":""}" data-mk="${k}" role="checkbox" aria-checked="${on}"${dis?" disabled":""}><span class="mk" aria-hidden="true"></span><span>${esc(mLabel(sc,k))}</span></button>`}).join("");
+  $("s3a-other").hidden=!sel.includes("other");$("s3a-other").value=ME.methodOther||"";
+  $("s3a-hint").textContent=sel.includes("none")?"‘아직 시도하지 않았어요’는 다른 방법과 함께 고를 수 없어요.":(full?"최대 2개까지 고를 수 있어요. 바꾸려면 하나를 먼저 눌러 해제해 주세요.":"");
+  $("s3a-ok").disabled=!sel.length;
+}
+$("s3a-opts").addEventListener("click",e=>{const b=e.target.closest("[data-mk]");if(!b||b.disabled)return;const k=b.dataset.mk;let s=ME.methods.slice();
+  if(s.includes(k))s=s.filter(x=>x!==k);else if(k==="none")s=["none"];else{s=s.filter(x=>x!=="none");if(s.length<2)s.push(k)}
+  ME.methods=s;if(!s.includes("other"))ME.methodOther="";saveMe();renderS3a();});
+$("s3a-other").addEventListener("input",e=>{ME.methodOther=e.target.value.slice(0,80);saveMe()});
+$("s3a-ok").addEventListener("click",async()=>{await save({methods:ME.methods,methodOther:ME.methods.includes("other")?ME.methodOther.trim():""});go("s3b")});
+
+function renderS3b(){
+  sceneBadge($("s3b-scene"));
+  const sc=ME.scene;
+  $("s3b-opts").innerHTML=hKeys(sc).map(k=>{const common=H_COMMON[k];return (k==="cases"?'<p class="sep">또는</p>':"")+`<button type="button" class="opt radio${common?" common":""}" data-hk="${k}" role="radio" aria-checked="${ME.help===k}"><span class="mk" aria-hidden="true"></span><span>${esc(hLabel(sc,k))}</span></button>`}).join("");
+  $("s3b-other").hidden=ME.help!=="other";$("s3b-other").value=ME.helpOther||"";
+  $("s3b-ok").disabled=!ME.help;
+}
+$("s3b-opts").addEventListener("click",e=>{const b=e.target.closest("[data-hk]");if(!b)return;ME.help=b.dataset.hk;if(ME.help!=="other")ME.helpOther="";saveMe();renderS3b()});
+$("s3b-other").addEventListener("input",e=>{ME.helpOther=e.target.value.slice(0,80);saveMe()});
+$("s3b-ok").addEventListener("click",async()=>{await save({help:ME.help,helpOther:ME.help==="other"?ME.helpOther.trim():""});go("s3s")});
+
+function renderSum(){
+  const s=sceneOf(ME.scene),sc=ME.scene;
+  const ms=ME.methods.map(k=>k==="other"&&ME.methodOther.trim()?`${mLabel(sc,k)} (${ME.methodOther.trim()})`:mLabel(sc,k));
+  const hs=ME.help==="other"&&ME.helpOther.trim()?`${hLabel(sc,ME.help)} (${ME.helpOther.trim()})`:hLabel(sc,ME.help);
+  $("sum-dl").innerHTML=`<div><dt>내가 고른 장면</dt><dd>${s?s.ic+" "+esc(s.t):""}</dd></div><div><dt>실제로 해본 방법</dt><dd>${ms.map(esc).join("<br>")}</dd></div><div><dt>지금 받고 싶은 도움</dt><dd>${esc(hs)}</dd></div>`;
+}
+$("edit-mine").addEventListener("click",()=>{pickScene=ME.scene;go("s1")});
+
+function renderS4(){
+  const opts=QUESTIONS.map((q,i)=>`<button type="button" class="opt radio" data-q="${i+1}" role="radio" aria-checked="${ME.question===i+1}"><span class="mk" aria-hidden="true"></span><span>${i+1}. ${esc(q)}</span></button>`).join("");
+  $("s4-opts").innerHTML=opts+`<p class="sep">또는</p><button type="button" class="opt radio common" data-q="0" role="radio" aria-checked="${ME.question===0}"><span class="mk" aria-hidden="true"></span><span>${Q_OTHER}</span></button>`;
+  $("s4-other").hidden=ME.question!==0;$("s4-other").value=ME.questionOther||"";
+  $("s4-ok").disabled=ME.question===null;
+}
+$("s4-opts").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;ME.question=+b.dataset.q;if(ME.question!==0)ME.questionOther="";saveMe();renderS4()});
+$("s4-other").addEventListener("input",e=>{ME.questionOther=e.target.value.slice(0,80);saveMe()});
+$("s4-ok").addEventListener("click",async()=>{await save({question:ME.question,questionOther:ME.question===0?ME.questionOther.trim():""});go("end")});
+
+let endTab="exp";
+function qBars(t,mineQ){
+  const max=Math.max(1,...Object.values(t.q));
+  const rows=QUESTIONS.map((q,i)=>({i:i+1,q,n:t.q[i+1]})).concat([{i:0,q:Q_OTHER.replace(".",""),n:t.q[0]}]);
+  return rows.map(r=>`<div class="qb${r.i===mineQ?" mine":""}"><span>${r.i?r.i+". ":""}${esc(r.q)}${r.i===mineQ?" · 내 선택":""}</span><em>${r.n}명</em><span class="tr"><i style="width:${(r.n/max*100).toFixed(1)}%"></i></span></div>`).join("");
+}
+function renderEnd(){
+  const t=tally(RESP);
+  $("end-conx").innerHTML=SCENES.map(s=>conxCard(s.id,t)).join("");
+  $("end-q-list").innerHTML=qBars(t,ME.question);
+  $("end-exp").hidden=endTab!=="exp";$("end-q").hidden=endTab!=="q";
+  document.querySelectorAll("[data-et]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.et===endTab)));
+}
+document.querySelectorAll("[data-et]").forEach(b=>b.addEventListener("click",()=>{endTab=b.dataset.et;renderEnd()}));
+$("end-edit").addEventListener("click",()=>go("s3s"));
+
+onData(()=>{if(IS_HOST)return;const v=ME.view;if(v==="s2"||v==="end")render(v)});
+
+/* ===== 진행자 화면 ===== */
+const partURL=()=>{try{const u=new URL(location.href);u.hash="";u.search="";u.searchParams.set("s",SID);return u.toString()}catch(e){return location.href.split("#")[0]}};
+let hv="join";
+function showHv(v){hv=v;document.querySelectorAll("[data-hv]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.hv===v)));["join","time","scene","ques","wrap"].forEach(x=>$("hv-"+x).hidden=x!==v);renderHost()}
+document.querySelectorAll("[data-hv]").forEach(b=>b.addEventListener("click",()=>showHv(b.dataset.hv)));
+function drawQR(){
+  const box=$("qr"),url=partURL();$("purl").textContent=url.replace(/^https?:\/\//,"");
+  box.innerHTML="";
+  if(typeof qrcode==="function"){try{const q=qrcode(0,"M");q.addData(url);q.make();const n=q.getModuleCount(),m=2;let d="";
+    for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c+m} ${r+m}h1v1h-1z`;
+    box.innerHTML=`<svg viewBox="0 0 ${n+m*2} ${n+m*2}" width="100%" height="100%" shape-rendering="crispEdges" role="img" aria-label="참여 주소 QR 코드"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#0d1f17"/></svg>`;return}catch(e){console.error(e)}}
+  box.innerHTML='<p class="noqr">QR을 불러오지 못했어요.<br>오른쪽 주소를 안내해 주세요.</p>';
+}
+const HL_KEY=()=>"scene-hl:"+SID;
+let HL=[];try{HL=JSON.parse(store.get(HL_KEY())||"[]")}catch(e){HL=[]}
+function renderHost(){
+  if(!IS_HOST)return;
+  const t=tally(RESP);
+  $("h-sess").textContent="차시 코드: "+SID;
+  $("h-n").textContent=t.n;
+  $("h-prog").innerHTML=[["장면 고름",t.step.s],["해본 방법",t.step.m],["받고 싶은 도움",t.step.h],["오늘의 질문",t.step.q]].map(([l,n])=>`<div><b>${n}</b><span>${l}</span></div>`).join("");
+  if(hv==="scene")$("h-conx").innerHTML=SCENES.map(s=>conxCard(s.id,t)).join("");
+  if(hv==="ques"){
+    const max=Math.max(1,...Object.values(t.q));
+    const rows=QUESTIONS.map((q,i)=>({i:i+1,q,n:t.q[i+1]})).concat([{i:0,q:"다른 질문",n:t.q[0]}]);
+    $("h-qs").innerHTML=rows.map(r=>{const on=HL.includes(r.i);return `<div class="qrow${on?" hl":""}"><button type="button" class="star" data-hl="${r.i}" aria-pressed="${on}" aria-label="오늘 연결할 질문으로 표시">★</button><p>${r.i?r.i+". ":""}${esc(r.q)}</p><em>${r.n}</em><span class="tr"><i style="width:${(r.n/max*100).toFixed(1)}%"></i></span></div>`}).join("");
+  }
+  if(hv==="wrap"){
+    const qtext=i=>i?QUESTIONS[i-1]:"다른 질문";
+    $("w-focus").innerHTML=HL.length?HL.map(i=>`<div>${esc(qtext(i))}<small>${t.q[i]}명이 고른 질문</small></div>`).join(""):'<p class="mini">‘질문’ 탭에서 ★로 두 개까지 골라 주세요.</p>';
+    const rest=QUESTIONS.map((q,i)=>({i:i+1,q,n:t.q[i+1]})).filter(r=>!HL.includes(r.i)&&r.n);
+    const otherQs=RESP.filter(r=>+r.question===0&&r.questionOther).map(r=>r.questionOther);
+    $("w-rest").innerHTML=(rest.map(r=>`<li>${r.i}. ${esc(r.q)} · ${r.n}명</li>`).join("")+otherQs.map(q=>`<li>다른 질문 · ${esc(q)}</li>`).join(""))||'<li class="mini">아직 남은 질문이 없어요.</li>';
+    const notes=[];RESP.forEach(r=>{const s=sceneOf(+r.scene);if(!s)return;if(r.methodOther)notes.push(`${s.ic} 해본 방법 · ${r.methodOther}`);if(r.helpOther)notes.push(`${s.ic} 필요한 도움 · ${r.helpOther}`)});
+    $("w-notes").innerHTML=notes.map(n=>`<li>${esc(n)}</li>`).join("")||'<li class="mini">직접 남긴 글이 없어요.</li>';
+  }
+}
+$("h-qs").addEventListener("click",e=>{const b=e.target.closest("[data-hl]");if(!b)return;const i=+b.dataset.hl;
+  if(HL.includes(i))HL=HL.filter(x=>x!==i);else{if(HL.length>=2)HL.shift();HL.push(i)}store.set(HL_KEY(),JSON.stringify(HL));renderHost()});
+
+/* 타이머 */
+let T={i:0,left:TIMELINE[0].m*60,run:false,last:0},tick=null;
+function renderTimer(){
+  const s=TIMELINE[T.i];$("t-name").textContent=s.n;$("t-say").textContent=s.say;
+  const l=Math.round(T.left),neg=l<0,a=Math.abs(l);
+  $("t-clock").textContent=(neg?"+":"")+String(Math.floor(a/60)).padStart(2,"0")+":"+String(a%60).padStart(2,"0");
+  $("t-clock").classList.toggle("over",neg);
+  $("t-start").textContent=T.run?"잠시 멈춤":"시작";
+  $("t-list").innerHTML=TIMELINE.map((x,i)=>`<button type="button" data-ti="${i}"${i===T.i?' aria-current="step"':""}><span class="n">${i}</span><span><b>${x.n}</b><small>${esc(x.say)}</small></span><span class="m">${x.m}분</span></button>`).join("");
+}
+function loop(){if(!T.run)return;const now=Date.now();T.left-=(now-T.last)/1000;T.last=now;renderTimer()}
+$("t-start").addEventListener("click",()=>{T.run=!T.run;T.last=Date.now();clearInterval(tick);if(T.run)tick=setInterval(loop,250);renderTimer()});
+$("t-next").addEventListener("click",()=>{if(T.i<TIMELINE.length-1){T.i++;T.left=TIMELINE[T.i].m*60;T.last=Date.now()}renderTimer()});
+$("t-reset").addEventListener("click",()=>{T={i:0,left:TIMELINE[0].m*60,run:false,last:0};clearInterval(tick);renderTimer()});
+$("t-list").addEventListener("click",e=>{const b=e.target.closest("[data-ti]");if(!b)return;T.i=+b.dataset.ti;T.left=TIMELINE[T.i].m*60;T.last=Date.now();renderTimer()});
+
+/* 차시 코드 */
+$("sess-go").addEventListener("click",()=>{const v=clean($("sess-in").value);if(!v){$("sess-in").focus();return}const u=new URL(location.href);u.searchParams.set("s",v);u.hash="host";location.href=u.toString()});
+$("sess-copy").addEventListener("click",e=>{const b=e.currentTarget,url=partURL();
+  const done=()=>{b.textContent="복사했어요";setTimeout(()=>b.textContent="참여 주소 복사",1600)};
+  try{navigator.clipboard.writeText(url).then(done,()=>{b.textContent=url})}catch(err){b.textContent=url}});
+
+/* 미리보기 전용 예시 응답 */
+$("demo-fill").addEventListener("click",()=>{
+  const a=readLocal();const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
+  for(let i=0;i<8;i++){const sc=pick([1,2,3,3,4,5,5,6]);const ks=mKeys(sc).filter(k=>k!=="none"&&k!=="other");const m1=pick(ks),m2=pick(ks);
+    a.push({id:"ex"+Date.now()+i,scene:sc,methods:m1===m2?[m1]:[m1,m2],methodOther:"",help:pick(hKeys(sc).filter(k=>k!=="other")),helpOther:"",question:pick([1,2,3,4,5,5,6,7]),questionOther:"",updatedAt:Date.now()})}
+  writeLocal(a);RESP=a;emit();});
+$("demo-clear").addEventListener("click",()=>{writeLocal([]);RESP=[];emit()});
+
+onData(()=>renderHost());
+
+/* ===== 시작 ===== */
+if(IS_HOST){
+  document.body.classList.add("host");
+  $("sess-in").value=SID==="open"?"":SID;
+  drawQR();renderTimer();showHv("join");
+}else{
+  go(VIEWS.includes(ME.view)?ME.view:"start");
+}
+connect().then(()=>{if(IS_HOST)$("demo-tools").hidden=MODE!=="local"});
+addEventListener("hashchange",()=>location.reload());
+}
+</script>
+</body>
+</html>
