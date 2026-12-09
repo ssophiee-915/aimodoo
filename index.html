@@ -17,7 +17,44 @@
 .act-stage-bar b{font-family:var(--f-display);font-weight:400;font-size:1.1rem}
 .act-stage-bar .tbtn:first-of-type{margin-left:auto}
 .act-stage iframe{display:block;width:100%;height:min(82vh,900px);border:0;background:var(--bg)}
-</style></head><body>
+</style><style id="flow">
+/* 한국어는 낱말 단위로 줄바꿈, 제목은 줄 길이를 고르게, 본문은 마지막 줄에 한두 글자만 남지 않게 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+h1,h2,h3,h4,summary,.lead,.eyebrow,.act-card h3,.fo-card b{text-wrap:balance}
+p,li,dd,dt,small,.note,label>span,.caution,.talk,td{text-wrap:pretty}
+a[href^="http"]{overflow-wrap:anywhere}
+pre{word-break:keep-all;overflow-wrap:anywhere}
+.nw{white-space:nowrap}
+</style>
+<style id="nav-admin">
+nav.top .brand{order:0}nav.top .maintabs{order:1}nav.top .burger{order:3}
+nav.top .admin-entry{order:4;margin:0 0 0 auto;flex:none;min-height:40px;padding:6px 14px;font-size:.88rem;background:var(--glass);border:1px solid var(--glass-line);color:var(--muted);border-radius:999px}
+nav.top .admin-entry:hover,body.editing nav.top .admin-entry{color:var(--accent);border-color:var(--accent)}
+nav.top .viewsw{order:6;flex-basis:100%}
+@media (max-width:760px){
+  nav.top .burger{margin-left:auto}
+  nav.top .admin-entry{margin-left:0;width:42px;height:42px;min-height:0;padding:0;justify-content:center;border-radius:12px}
+  nav.top .admin-entry span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+/* 태블릿 폭: 위쪽 막대가 여러 줄로 늘어나지 않게 */
+nav.top .viewsw{min-width:0}
+nav.top .viewsw .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0;max-width:100%;border-radius:999px}
+nav.top .viewsw .tabs::-webkit-scrollbar{display:none}
+nav.top .viewsw .tabs a{flex:none}
+@media (min-width:761px) and (max-width:1100px){
+  .maintabs{flex-wrap:nowrap;gap:2px}
+  .maintabs button{padding:8px 11px;font-size:.93rem}
+  nav.top .admin-entry{width:42px;height:42px;min-height:0;padding:0;justify-content:center;border-radius:12px}
+  nav.top .admin-entry span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+@media (min-width:761px) and (max-width:860px){.maintabs button .ic{display:none}}
+.levels-legend span{text-wrap:balance}
+/* 작은 글자 13px 아래로 내려가지 않게, 긴 줄은 읽기 좋은 길이로 */
+.eyebrow,.cat,.ask,.faq-meta,.tool .kind,.school-tag{font-size:max(13px,.8rem)}
+details p,details li,.note,.others,.lead{max-width:46em}
+</style>
+</head><body>
 <title>아이모두 컨설팅 길잡이</title>
 <meta name="claude:search" content="학교를 찾아가는 아이모두 활용 컨설팅의 길잡이 사이트예요. 오늘 할 일, 활동, 따라 하기, 도구 모음, 생각거리, 도움말 탭이 있고, 활동 탭에서 우리 교실의 한 장면과 내 수업에 맞는 도구 찾기를 QR로 진행해요. 숲빛 그라데이션 위의 유리 카드 디자인이고, 연수 안내서나 컨설팅 운영안처럼 쓰여요.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -548,6 +585,7 @@ body.editing [data-edited]{box-shadow:inset 0 -3px 0 var(--marker)}
   <symbol id="i-flip" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></symbol>
   <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c2.9.1 5.5 2.4 5.5 5.8"/></symbol>
   <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
 </svg>
 <nav class="top" aria-label="목차">
@@ -562,6 +600,7 @@ body.editing [data-edited]{box-shadow:inset 0 -3px 0 var(--marker)}
       <button type="button" role="tab" data-tab="help" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span class="tlab">도움말</span></button>
     </div>
     <button class="burger" id="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <button class="admin-entry" id="admin-entry" type="button" title="관리자"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span id="admin-entry-t">관리자</span></button>
     <div class="viewsw"><span>보기</span><nav class="tabs" id="tabs" aria-label="컨설팅 보기"></nav></div>
   </div>
 </nav>
@@ -593,7 +632,7 @@ body.editing [data-edited]{box-shadow:inset 0 -3px 0 var(--marker)}
     <label><input type="checkbox" id="k2"><span>막히면 누구에게 물어볼지 알아요</span></label>
     <label><input type="checkbox" id="k3"><span>내 수업 반을 만들고 구글 클래스룸과 잇는 순서를 알아요</span></label>
     <label><input type="checkbox" id="k4"><span>다음 수업에 써 볼 도구를 하나 정했어요</span></label>
-    <label><input type="checkbox" id="k5"><span>학생과 함께 쓸 때는 패들렛 대신 퀀즈앤·캠바를 쓴다는 걸 알아요</span></label>
+    <label><input type="checkbox" id="k5"><span>학생과 함께 쓸 때는 패들렛 대신 퀴즈앤·캔바를 쓴다는 걸 알아요</span></label>
   </div>
 </section>
 
@@ -678,7 +717,7 @@ body.editing [data-edited]{box-shadow:inset 0 -3px 0 var(--marker)}
         <li><span>담임 배정</span><span>학교 관리 → 담임 배정 관리 (학생 계정 생성 다음 날 오전부터)</span></li>
         <li><span>도구 노출</span><span>학교 단위로 보일 에듀테크 관리</span></li>
       </ul>
-      <div class="note"><b><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>관리자 비밀번호를 잊었다면</b>AIEP 고객센터 <b>1877-1052</b>(평일 08:00–18:00)로 초기화를 요청하세요. 전남창의융합교육원 061-330-2142로도 문의할 수 있어요.</div>
+      <div class="note"><b><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>관리자 비밀번호를 잊었다면</b>AIEP 고객센터 <b>1877⁠-⁠1052</b>(평일 08:00⁠–⁠18:00)로 초기화를 요청하세요. 전남창의융합교육원 061⁠-⁠330⁠-⁠2142로도 문의할 수 있어요.</div>
     </div>
   </div>
 </section>
@@ -806,11 +845,11 @@ body.editing [data-edited]{box-shadow:inset 0 -3px 0 var(--marker)}
     <div class="copyhead"><h3>채팅방 안내문</h3><button class="btn" id="copy" type="button"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg> 안내문 복사</button></div>
     <pre id="notice"></pre>
   </div>
-  <div class="note"><b><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>문의처</b>AIEP 고객센터 1877-1052(평일 08:00–18:00) · 전남창의융합교육원 061-330-2142 · 도구 자체 사용법은 각 도구 고객센터</div>
+  <div class="note"><b><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>문의처</b>AIEP 고객센터 1877⁠-⁠1052(평일 08:00⁠–⁠18:00) · 전남창의융합교육원 061⁠-⁠330⁠-⁠2142 · 도구 자체 사용법은 각 도구 고객센터</div>
 </section>
 </div>
 
-<footer>2026년 11월 2일 아이모두 화면과 헬프센터 자주묻는질문을 기준으로 정리했습니다. 문의: AIEP 고객센터 1877-1052 · 전남창의융합교육원 061-330-2142<br>copyright 쏘피T<br><button class="admin-entry" id="admin-entry" type="button"><svg class="ic" aria-hidden="true"><use href="#i-brush"/></svg><span id="admin-entry-t">관리자</span></button></footer>
+<footer>2026년 11월 2일 아이모두 화면과 헬프센터 자주묻는질문을 기준으로 정리했습니다. 문의: AIEP 고객센터 1877⁠-⁠1052 · 전남창의융합교육원 061⁠-⁠330⁠-⁠2142<br>copyright 쏘피T</footer>
 </div>
 
 
@@ -915,7 +954,7 @@ const FAQ=[
  ["교사 비밀번호를 잊었어요","내 정보 관리에서 간편인증·공동인증서를 등록해 두었다면, 첫 화면 오른쪽 아래 '비밀번호 재설정'에서 직접 바꿀 수 있어요. 등록하지 않았다면 학교관리자에게 초기화를 요청하세요."],
  ["학생 비밀번호를 바꿔 주고 싶어요","클래스 학생은 내 클래스 → 클래스 관리 → 학생관리, 담임은 우리반 → 우리반 관리 → 학생관리에서 개별 또는 일괄 변경할 수 있어요. '로그인 시 비밀번호 변경 생략'을 체크하면 학생이 다시 바꾸지 않아도 됩니다. 확인용 비밀번호 칸에는 선생님 본인 비밀번호를 넣어요."],
  ["학생 초기 비밀번호가 뭔가요","아이디 + 학년 + 번호 형식이에요. 예를 들어 1학년 3번 학생의 아이디가 kd.hong123이면 초기 비밀번호는 kd.hong12313입니다."],
- ["관리자 비밀번호를 잊었어요","AIEP 고객센터 1877-1052(평일 08:00–18:00)로 초기화를 요청하세요. 전남창의융합교육원 061-330-2142로도 문의할 수 있어요."],
+ ["관리자 비밀번호를 잊었어요","AIEP 고객센터 1877⁠-⁠1052(평일 08:00⁠–⁠18:00)로 초기화를 요청하세요. 전남창의융합교육원 061⁠-⁠330⁠-⁠2142로도 문의할 수 있어요."],
  ["새로 가입했는데 아무것도 안 돼요","교사 계정은 학교관리자의 가입 승인이 있어야 쓸 수 있어요. 학교관리자에게 승인을 요청하세요."],
  ["클래스를 만들 수 없다고 나와요","진행 중인 학기 정보가 없어서예요. 학교관리자가 학기 정보를 등록하면 다음 날 오전부터 클래스를 만들 수 있어요."],
  ["클래스를 만들었는데 학생 화면에 안 보여요","학생배정을 하지 않았기 때문이에요. 클래스 관리 → 학생배정에서 학생을 넣어 주세요."],
@@ -1207,7 +1246,7 @@ const THINK=[
  {c:'need',q:'업무에서 줄이고 싶은 일은 무엇인가요?',h:'수업 밖에서 쓰면 손에 익어요',l:['네이버 웍스 교사 채팅방으로 공지·파일 나누기','드라이브(1TB)에 학년·교과 자료 모으기','구글 문서로 회의록·계획서 함께 쓰기'],t:'다음 주에 바로 옮겨 볼 업무가 있나요?'},
  {c:'agree',q:'우리 학교는 LMS를 하나로 맞출까요?',h:'학생이 헷갈리지 않게',p:'한 클래스에는 구글 클래스룸과 웨일클래스 중 하나만 연결돼요. 학교가 하나로 맞추면 학생은 늘 같은 곳으로 들어가면 돼요.',t:'우리 학교는 어느 쪽으로 맞출까요?'},
  {c:'agree',q:'클래스는 어떤 단위로 열까요?',h:'교과·반 단위가 관리하기 쉬워요',p:'예를 들어 "2026 2-1 영어"처럼 이름 규칙을 정해 두면 학생도 선생님도 찾기 쉬워요. 우리반에는 과제 기능이 없어서, 담임 학급 활동은 클래스를 따로 열어요.',t:'우리 학교 클래스 이름 규칙은 어떻게 정할까요?'},
- {c:'agree',q:'막히면 누구에게 물어보나요?',h:'묻는 곳을 정해 두기',l:['가입 승인·비밀번호·학생 등록 → 학교 아이모두 관리자','관리자 비밀번호 → AIEP 고객센터 1877-1052','도구 자체 사용법 → 각 도구 고객센터'],t:'우리 학교 아이모두 관리자는 누구인가요?'},
+ {c:'agree',q:'막히면 누구에게 물어보나요?',h:'묻는 곳을 정해 두기',l:['가입 승인·비밀번호·학생 등록 → 학교 아이모두 관리자','관리자 비밀번호 → AIEP 고객센터 1877⁠-⁠1052','도구 자체 사용법 → 각 도구 고객센터'],t:'우리 학교 아이모두 관리자는 누구인가요?'},
  {c:'agree',q:'학교 전체가 같이 써 볼 도구 하나를 고른다면?',h:'같이 쓰면 서로 묻기 쉬워요',p:'업무는 네이버 웍스 교사 채팅방, 수업은 퀴즈앤처럼 하나씩만 정해도 충분해요. 모두가 같은 도구를 쓰면 옆자리 선생님이 가장 좋은 도우미가 돼요.',t:'우리 학교의 공동 도구 하나는 무엇으로 할까요?'},
  {c:'worry',q:'결국 업무만 하나 더 느는 건 아닐까요?',h:'새 일이 아니라, 하던 일 옮기기',p:'처음부터 새 활동을 만들기보다, 이미 하고 있는 일 하나(자료 나눠 주기, 설문 받기, 과제 걷기)를 아이모두 안으로 옮기는 것부터 시작해요.',t:'지금 종이나 메신저로 하고 있는 일 중 옮길 만한 건?'},
  {c:'worry',q:'교육청 통합으로 또 바뀌면 헛수고 아닌가요?',h:'도구는 바뀌어도 방식은 남아요',p:'도구 구성은 바뀔 수 있어요. 하지만 학생을 클래스로 모으고, 활동을 한곳에 모으는 수업 방식은 도구가 바뀌어도 그대로 옮겨 쓸 수 있어요. 바뀌는 내용은 채팅방으로 알려 드려요.',t:'바뀌어도 계속 가져가고 싶은 수업 방식은 무엇인가요?'},

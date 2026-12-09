@@ -32,6 +32,14 @@ button{font:inherit;color:inherit}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="flow">
+/* 한국어 낱말 단위 줄바꿈과 읽기 좋은 줄 흐름 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+h1,h2,h3,.lead,.ttl,b{text-wrap:balance}
+p,li,small,span.d,.note,.hint{text-wrap:pretty}
+.url{word-break:normal!important;overflow-wrap:anywhere}
+</style>
 </head>
 <body>
 
@@ -618,7 +626,7 @@ let hv="join";
 function showHv(v){hv=v;document.querySelectorAll("[data-hv]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.hv===v)));["join","time","scene","ques","wrap"].forEach(x=>$("hv-"+x).hidden=x!==v);renderHost()}
 document.querySelectorAll("[data-hv]").forEach(b=>b.addEventListener("click",()=>showHv(b.dataset.hv)));
 function drawQR(){
-  const box=$("qr"),url=partURL();$("purl").textContent=url.replace(/^https?:\/\//,"");
+  const box=$("qr"),url=partURL();(()=>{const el=$("purl"),t=url.replace(/^https?:\/\//,"").replace(/\/$/,"");el.textContent="";t.replace(/([\/?&])/g,"$1\n").split("\n").forEach((part,i)=>{if(i)el.appendChild(document.createElement("wbr"));el.appendChild(document.createTextNode(part))})})();
   box.innerHTML="";
   if(typeof qrcode==="function"){try{const q=qrcode(0,"M");q.addData(url);q.make();const n=q.getModuleCount(),m=2;let d="";
     for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c+m} ${r+m}h1v1h-1z`;
