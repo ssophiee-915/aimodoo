@@ -1288,8 +1288,23 @@ async function loadAdmin(){
   try{const d=await f.db.collection('admin').doc('schools').get();IS_ADMIN=true;
     if(d.exists){const j=JSON.parse(d.data().json||'{}');if(j&&typeof j==='object'&&!Array.isArray(j))SCHOOLS=j}
     document.getElementById('admin-entry-t').textContent='관리자 모드';renderSchool();return true}
-  catch(e){IS_ADMIN=false;return false}
+  catch(e){IS_ADMIN=false;ADMIN_ERR=e;console.error(e);return false}
 }
+let ADMIN_ERR=null;
+function adminErr(msg){snackbar(msg,'닫기',()=>{});clearTimeout(snackT);snackT=setTimeout(()=>snack.hidden=true,15000)}
+function authMsg(e){const c=(e&&e.code)||'';
+  if(c==='auth/unauthorized-domain')return '이 주소('+location.hostname+')가 Firebase 승인된 도메인에 없어요. Authentication → 설정 → 승인된 도메인에 추가해 주세요.';
+  if(c==='auth/operation-not-allowed')return 'Firebase에서 Google 로그인이 꺼져 있어요. Authentication → 로그인 방법에서 Google을 사용 설정해 주세요.';
+  if(c==='auth/popup-blocked')return '로그인 창이 차단됐어요. 주소창 오른쪽의 팝업 차단을 풀고 다시 눌러 주세요.';
+  if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')return '로그인 창이 닫혔어요. 다시 눌러 주세요.';
+  if(c==='auth/network-request-failed')return '인터넷 연결을 확인하고 다시 눌러 주세요.';
+  if(c==='auth/configuration-not-found'||c==='auth/invalid-api-key')return 'Firebase 설정값이 맞지 않아요. config.js를 확인해 주세요.';
+  return '로그인하지 못했어요 ('+(c||(e&&e.message)||'알 수 없는 오류')+')';}
+function dbMsg(e,email){const c=(e&&e.code)||'',m=String(e&&e.message||'');
+  if(c==='permission-denied')return (email||'이 계정')+'은 관리자로 등록되어 있지 않아요. Firestore 규칙의 관리자 이메일을 이 주소와 똑같이 적고 게시해 주세요.';
+  if(c==='not-found'||/database.*does not exist/i.test(m))return 'Firestore 데이터베이스가 아직 없어요. Firebase 콘솔에서 Firestore Database를 먼저 만들어 주세요.';
+  if(c==='unavailable')return 'Firestore에 연결하지 못했어요. 데이터베이스를 만들었는지 확인하고 다시 눌러 주세요.';
+  return '관리자 확인에 실패했어요 ('+(c||m||'알 수 없는 오류')+')';}
 (function(){const f=fbReady();if(!f)return;f.auth.onAuthStateChanged(u=>{if(u&&!u.isAnonymous&&!IS_ADMIN)loadAdmin()})})();
 
 function textNodesOf(el){const out=[];const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))out.push(n);return out}
@@ -1338,10 +1353,10 @@ adminEntry.addEventListener('click',async()=>{
   if(IS_ADMIN){enterAdmin();return}
   const f=fbReady();
   if(!f){snackbar('관리자 로그인은 Firebase 설정을 마친 사이트 주소에서 쓸 수 있어요');return}
-  try{await f.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
-    if(await loadAdmin()){toast('관리자로 들어왔어요');enterAdmin()}
-    else{await f.auth.signOut();snackbar('관리자 계정이 아니에요')}}
-  catch(e){console.error(e);snackbar('로그인하지 못했어요. 팝업 차단을 풀고 다시 눌러 주세요')}
+  try{const pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});await f.auth.signInWithPopup(pr)}
+  catch(e){console.error(e);adminErr(authMsg(e));return}
+  if(await loadAdmin()){toast('관리자로 들어왔어요');enterAdmin()}
+  else{const em=f.auth.currentUser&&f.auth.currentUser.email;try{await f.auth.signOut()}catch(e){}adminErr(dbMsg(ADMIN_ERR,em))}
 });
 document.getElementById('ad-logout').addEventListener('click',async()=>{const f=fbReady();if(DRAFT.length){snackbar('저장하지 않은 수정이 있어요. 먼저 저장하거나 끝내기를 눌러 주세요');return}
   try{if(f)await f.auth.signOut()}catch(e){}IS_ADMIN=false;SCHOOLS={};document.getElementById('admin-entry-t').textContent='관리자';exitAdmin();if(location.hash&&location.hash!=='#all')location.hash='all';renderSchool();toast('로그아웃했어요')});
